@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 2: Levantamiento de Requisitos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .text-gradient {
+            background: linear-gradient(to right, #2563eb, #06b6d4); /* Azul a Cyan */
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .blob {
+            position: absolute;
+            filter: blur(40px);
+            z-index: -1;
+            opacity: 0.4;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- Navegación -->
+    <nav class="bg-white/90 backdrop-blur border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 text-slate-600 hover:text-blue-600 transition">
+                <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                <span class="font-medium hidden sm:inline">Volver al Inicio</span>
+            </a>
+            <div class="flex items-center gap-3">
+                <span class="text-sm font-bold text-slate-500 uppercase tracking-wider">Fase 2</span>
+                <span class="text-sm font-bold text-blue-600 bg-blue-50 px-3 py-1 rounded-full border border-blue-100">Requisitos</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenido Principal -->
+    <main class="max-w-5xl mx-auto px-4 py-12 relative overflow-hidden">
+        
+        <!-- Decoración de fondo -->
+        <div class="blob bg-blue-300 w-96 h-96 rounded-full top-0 -left-20 mix-blend-multiply"></div>
+        <div class="blob bg-cyan-300 w-96 h-96 rounded-full bottom-0 -right-20 mix-blend-multiply"></div>
+
+        <!-- Encabezado -->
+        <header class="text-center mb-16">
+            <h1 class="text-4xl md:text-6xl font-extrabold text-slate-900 mb-6 leading-tight">
+                Definiendo el <br><span class="text-gradient">"Qué" antes del "Cómo"</span>
+            </h1>
+            <p class="text-xl text-slate-600 max-w-2xl mx-auto">
+                Antes de construir, necesitamos un plano. Aprende a transformar una idea vaga ("quiero una app") en una lista de ingredientes concreta.
+            </p>
+        </header>
+
+        <!-- SECCIÓN: LA ANALOGÍA DEL RESTAURANTE -->
+        <section class="bg-white rounded-3xl shadow-xl border border-blue-100 overflow-hidden mb-24 relative group">
+            <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-blue-500 to-cyan-400"></div>
+            
+            <div class="grid md:grid-cols-2">
+                <!-- Lado Visual -->
+                <div class="bg-slate-100 relative h-80 md:h-auto overflow-hidden">
+                    <img src="images/mod2_restaurant.png" 
+                         onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'w-full h-full bg-blue-50 flex flex-col items-center justify-center text-blue-400 p-8 text-center\'><i data-lucide=\'utensils\' class=\'w-16 h-16 mb-4 opacity-50\'></i><p>Imagen: mod2_restaurant.png</p></div>';"
+                         class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
+                         alt="Analogía Restaurante">
+                </div>
+
+                <!-- Lado Explicativo -->
+                <div class="p-8 md:p-12 flex flex-col justify-center">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="bg-blue-100 p-3 rounded-2xl">
+                            <i data-lucide="chef-hat" class="w-8 h-8 text-blue-600"></i>
+                        </div>
+                        <h2 class="text-2xl md:text-3xl font-bold text-slate-900">La Cocina del Software</h2>
+                    </div>
+                    
+                    <p class="text-slate-600 text-lg mb-6 leading-relaxed">
+                        Si vas a un restaurante y dices "tengo hambre", el chef no sabe qué cocinar. Podría darte sopa cuando querías pizza.
+                    </p>
+                    <p class="text-slate-600 mb-6">
+                        En software pasa igual. No puedes programar "una idea". Necesitas una <strong>Comanda (Lista de Requisitos)</strong> detallada.
+                    </p>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-red-50 p-4 rounded-lg border border-red-100">
+                            <span class="text-red-800 font-bold block mb-1">❌ Idea Vaga</span>
+                            <span class="text-xs text-red-600">"Una app de tareas"</span>
+                        </div>
+                        <div class="bg-green-50 p-4 rounded-lg border border-green-100">
+                            <span class="text-green-800 font-bold block mb-1">✅ Requisito</span>
+                            <span class="text-xs text-green-600">"Botón flotante para añadir tarea con fecha límite"</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Título de Transición -->
+        <div class="text-center mb-16">
+            <span class="bg-blue-50 text-blue-600 px-4 py-1 rounded-full text-sm font-bold uppercase tracking-widest border border-blue-100">El Proceso</span>
+            <h2 class="text-3xl font-bold text-slate-900 mt-4">De la Nube a la Tierra</h2>
+        </div>
+
+        <!-- Sección: Los 3 Pasos -->
+        <div class="space-y-16">
+
+            <!-- PASO 1: Lluvia de Ideas (Brainstorming) -->
+            <section class="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm hover:shadow-md transition grid md:grid-cols-3 gap-8 items-center">
+                <div class="md:col-span-1">
+                    <img src="images/mod2_brainstorm.png" 
+                         onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'w-full h-48 bg-slate-100 rounded-xl flex items-center justify-center text-slate-400\'><i data-lucide=\'cloud-lightning\' class=\'w-12 h-12\'></i></div>';"
+                         class="rounded-xl shadow-lg w-full h-48 object-cover" alt="Brainstorming">
+                </div>
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="bg-blue-600 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold shadow">1</span>
+                        <h3 class="text-2xl font-bold text-slate-900">Lluvia de Ideas con IA</h3>
+                    </div>
+                    <p class="text-slate-600 mb-4">
+                        No necesitas tener todo claro al principio. Usa a Gemini como tu socio creativo. Pregúntale: <em>"¿Qué funcionalidades debería tener una app para paseadores de perros?"</em>
+                    </p>
+                    <div class="bg-slate-50 p-3 rounded border border-slate-200 text-sm italic text-slate-500">
+                        "Ayúdame a pensar 5 características innovadoras para mi proyecto..."
+                    </div>
+                </div>
+            </section>
+
+            <!-- PASO 2: Historias de Usuario -->
+            <section class="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm hover:shadow-md transition grid md:grid-cols-3 gap-8 items-center">
+                <div class="md:col-span-1 order-last md:order-first">
+                    <img src="images/mod2_user_story.png" 
+                         onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'w-full h-48 bg-slate-100 rounded-xl flex items-center justify-center text-slate-400\'><i data-lucide=\'users\' class=\'w-12 h-12\'></i></div>';"
+                         class="rounded-xl shadow-lg w-full h-48 object-cover" alt="User Stories">
+                </div>
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="bg-blue-600 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold shadow">2</span>
+                        <h3 class="text-2xl font-bold text-slate-900">Historias de Usuario</h3>
+                    </div>
+                    <p class="text-slate-600 mb-4">
+                        El formato estándar para definir requisitos. Se centra en el <strong>quién</strong> y el <strong>para qué</strong>.
+                    </p>
+                    <div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r shadow-sm">
+                        <p class="font-bold text-blue-900 text-lg">"Como [Usuario] quiero [Acción] para [Beneficio]"</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PASO 3: La Lista Funcional (Checklist) -->
+            <section class="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm hover:shadow-md transition grid md:grid-cols-3 gap-8 items-center">
+                <div class="md:col-span-1">
+                    <img src="images/mod2_checklist.png" 
+                         onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'w-full h-48 bg-slate-100 rounded-xl flex items-center justify-center text-slate-400\'><i data-lucide=\'list-todo\' class=\'w-12 h-12\'></i></div>';"
+                         class="rounded-xl shadow-lg w-full h-48 object-cover" alt="Checklist Final">
+                </div>
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="bg-blue-600 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold shadow">3</span>
+                        <h3 class="text-2xl font-bold text-slate-900">La Checklist Final</h3>
+                    </div>
+                    <p class="text-slate-600 mb-4">
+                        Es la traducción técnica. Convierte las historias en una lista de tareas concretas que la IA (o un programador) pueda ejecutar una por una.
+                    </p>
+                    <ul class="list-disc list-inside text-sm text-slate-500 space-y-1">
+                        <li>Crear formulario de login HTML.</li>
+                        <li>Diseñar base de datos de usuarios.</li>
+                        <li>Programar botón de "Olvide mi contraseña".</li>
+                    </ul>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- CTA Actividades -->
+        <section class="mt-24 mb-16 bg-slate-900 rounded-3xl p-8 md:p-12 text-center text-white relative overflow-hidden">
+            <div class="relative z-10">
+                <h2 class="text-3xl font-bold mb-4">¡Define tu Proyecto!</h2>
+                <p class="text-slate-300 mb-8 max-w-lg mx-auto">
+                    Usa nuestra herramienta interactiva para crear tus primeras <strong>Historias de Usuario</strong> y generar tu checklist automáticamente.
+                </p>
+                <a href="modulo2_actividades.html" class="inline-flex items-center bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 px-8 rounded-full transition shadow-lg hover:scale-105 transform">
+                    <i data-lucide="pen-tool" class="w-5 h-5 mr-2"></i>
+                    Abrir Generador de Requisitos
+                </a>
+            </div>
+            
+            <!-- Decoración -->
+            <div class="absolute top-0 right-0 w-64 h-64 bg-blue-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse"></div>
+            <div class="absolute bottom-0 left-0 w-64 h-64 bg-cyan-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse animation-delay-2000"></div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-8 text-center text-slate-500 text-sm">
+        DevAI Academy - Módulo 2: Requisitos
+    </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

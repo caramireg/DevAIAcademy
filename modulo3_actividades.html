@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taller: Diseño Visual</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #fdf2f8; } /* Fondo rosa muy pálido */
+        
+        .checkbox-custom { transition: all 0.2s ease; }
+        .checkbox-custom:checked { background-color: #db2777; border-color: #db2777; transform: scale(1.1); }
+        
+        #progress-fill { transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+
+        /* Estilos para cartas de selección */
+        .style-card {
+            border: 2px solid #fce7f3;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+        .style-card:hover {
+            border-color: #db2777;
+            transform: translateY(-2px);
+        }
+        .style-card.selected {
+            border-color: #db2777;
+            background-color: #fdf2f8;
+            ring: 2px solid #db2777;
+        }
+
+        /* Estilos para el constructor de layout */
+        .layout-block {
+            background: white;
+            border: 1px dashed #cbd5e1;
+            padding: 10px;
+            text-align: center;
+            margin-bottom: 5px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            color: #64748b;
+            cursor: move;
+        }
+        .layout-preview {
+            min-height: 150px;
+            background: #f1f5f9;
+            border: 2px dashed #cbd5e1;
+            border-radius: 8px;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <div class="min-h-screen flex flex-col">
+        <!-- Header -->
+        <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+            <div class="max-w-4xl mx-auto p-4">
+                <div class="flex items-center justify-between mb-2">
+                    <h1 class="text-lg font-bold flex items-center gap-2 text-slate-800">
+                        <span class="bg-pink-100 text-pink-700 p-1 rounded"><i data-lucide="palette" class="w-5 h-5"></i></span>
+                        Estudio de Diseño
+                    </h1>
+                    <a href="modulo3.html" class="text-sm text-slate-500 hover:text-pink-600 font-medium">Volver a la Lección</a>
+                </div>
+                <!-- Barra de Progreso -->
+                <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                    <div id="progress-fill" class="bg-pink-600 h-full w-0 rounded-full"></div>
+                </div>
+                <div class="text-right mt-1">
+                    <span id="progress-text" class="text-xs font-bold text-slate-400">0% Completado</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-grow max-w-4xl mx-auto w-full p-6 space-y-12">
+
+            <!-- Actividad 1: Selector de Vibe (Estilo) -->
+            <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+                <h3 class="font-bold text-slate-800 mb-2 flex items-center gap-2">
+                    <span class="bg-pink-100 text-pink-700 text-xs px-2 py-0.5 rounded-full">Paso 1</span>
+                    Elige el "Vibe" (Estilo)
+                </h3>
+                <p class="text-sm text-slate-600 mb-6">Selecciona la estética que mejor encaje con tu idea del Módulo 2.</p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                    <!-- Opción 1: Moderno -->
+                    <div onclick="selectStyle('modern')" id="style-modern" class="style-card rounded-xl p-4 text-center group">
+                        <div class="w-full h-20 bg-slate-50 rounded mb-3 flex items-center justify-center border border-slate-100 overflow-hidden">
+                            <div class="w-16 h-8 bg-blue-500 rounded-full shadow-lg group-hover:scale-110 transition"></div>
+                        </div>
+                        <h4 class="font-bold text-slate-700">Moderno / Tech</h4>
+                        <p class="text-xs text-slate-500 mt-1">Limpio, azul/blanco, sombras suaves, bordes redondeados.</p>
+                    </div>
+
+                    <!-- Opción 2: Elegante -->
+                    <div onclick="selectStyle('elegant')" id="style-elegant" class="style-card rounded-xl p-4 text-center group">
+                        <div class="w-full h-20 bg-slate-900 rounded mb-3 flex items-center justify-center border border-slate-800 overflow-hidden">
+                            <div class="text-yellow-500 font-serif text-2xl italic group-hover:tracking-widest transition">Aa</div>
+                        </div>
+                        <h4 class="font-bold text-slate-700">Elegante / Serio</h4>
+                        <p class="text-xs text-slate-500 mt-1">Oscuro, dorado, tipografía Serif, minimalista.</p>
+                    </div>
+
+                    <!-- Opción 3: Juguetón -->
+                    <div onclick="selectStyle('playful')" id="style-playful" class="style-card rounded-xl p-4 text-center group">
+                        <div class="w-full h-20 bg-yellow-50 rounded mb-3 flex items-center justify-center border border-yellow-100 overflow-hidden">
+                            <div class="w-8 h-8 bg-pink-400 rounded-none transform rotate-12 mr-2"></div>
+                            <div class="w-8 h-8 bg-purple-400 rounded-full"></div>
+                        </div>
+                        <h4 class="font-bold text-slate-700">Juguetón / Creativo</h4>
+                        <p class="text-xs text-slate-500 mt-1">Colores pastel vibrantes, bordes negros, formas geométricas.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <input type="checkbox" id="check-style" class="checkbox-custom w-5 h-5 rounded border-slate-300 text-pink-600 focus:ring-pink-500 cursor-pointer task-checkbox" disabled>
+                    <span class="text-sm text-slate-700">He seleccionado un estilo visual.</span>
+                </div>
+            </section>
+
+            <!-- Actividad 2: Constructor de Estructura (Drag & Drop simulado) -->
+            <section class="bg-white rounded-xl shadow-lg border border-purple-100 overflow-hidden">
+                <div class="bg-gradient-to-r from-purple-600 to-pink-500 p-5 text-white">
+                    <h3 class="font-bold flex items-center gap-2 text-lg">
+                        <i data-lucide="layout" class="w-5 h-5"></i>
+                        Arquitecto de Estructura
+                    </h3>
+                    <p class="text-purple-100 text-xs mt-1">Define qué secciones tendrá tu página (de arriba a abajo).</p>
+                </div>
+                
+                <div class="p-6">
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <!-- Paleta de Componentes -->
+                        <div>
+                            <h4 class="text-xs font-bold text-slate-500 uppercase mb-3">Componentes Disponibles (Click para agregar)</h4>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button onclick="addToLayout('Navbar')" class="p-2 bg-slate-50 border hover:bg-white hover:border-purple-400 rounded text-xs text-left transition flex items-center gap-2">
+                                    <i data-lucide="panel-top" class="w-3 h-3"></i> Navbar
+                                </button>
+                                <button onclick="addToLayout('Hero Section')" class="p-2 bg-slate-50 border hover:bg-white hover:border-purple-400 rounded text-xs text-left transition flex items-center gap-2">
+                                    <i data-lucide="monitor" class="w-3 h-3"></i> Hero (Título)
+                                </button>
+                                <button onclick="addToLayout('Features Grid')" class="p-2 bg-slate-50 border hover:bg-white hover:border-purple-400 rounded text-xs text-left transition flex items-center gap-2">
+                                    <i data-lucide="grid" class="w-3 h-3"></i> Grilla Características
+                                </button>
+                                <button onclick="addToLayout('Testimonials')" class="p-2 bg-slate-50 border hover:bg-white hover:border-purple-400 rounded text-xs text-left transition flex items-center gap-2">
+                                    <i data-lucide="message-square" class="w-3 h-3"></i> Testimonios
+                                </button>
+                                <button onclick="addToLayout('Contact Form')" class="p-2 bg-slate-50 border hover:bg-white hover:border-purple-400 rounded text-xs text-left transition flex items-center gap-2">
+                                    <i data-lucide="mail" class="w-3 h-3"></i> Formulario Contacto
+                                </button>
+                                <button onclick="addToLayout('Footer')" class="p-2 bg-slate-50 border hover:bg-white hover:border-purple-400 rounded text-xs text-left transition flex items-center gap-2">
+                                    <i data-lucide="panel-bottom" class="w-3 h-3"></i> Footer
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Lienzo (Canvas) -->
+                        <div>
+                            <div class="flex justify-between items-center mb-3">
+                                <h4 class="text-xs font-bold text-slate-500 uppercase">Tu Estructura (Wireframe)</h4>
+                                <button onclick="clearLayout()" class="text-xs text-red-400 hover:text-red-600">Limpiar</button>
+                            </div>
+                            
+                            <div id="layout-canvas" class="layout-preview space-y-2 flex flex-col justify-start">
+                                <div class="text-center text-slate-400 text-xs italic py-10" id="empty-layout-msg">
+                                    Tu página está vacía.<br>Agrega componentes desde la izquierda.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="px-6 pb-6">
+                    <div class="flex items-center gap-2">
+                        <input type="checkbox" id="check-layout" class="checkbox-custom w-5 h-5 rounded border-slate-300 text-pink-600 focus:ring-pink-500 cursor-pointer task-checkbox" disabled>
+                        <span class="text-sm text-slate-700">He definido la estructura de mi página.</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Actividad 3: Generador de Prompt Visual -->
+            <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 opacity-50 pointer-events-none transition-all duration-500" id="step-3">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="font-bold text-slate-800 flex items-center gap-2">
+                        <span class="bg-pink-100 text-pink-700 text-xs px-2 py-0.5 rounded-full">Paso 3</span>
+                        Obtener Prompt de Diseño
+                    </h3>
+                    <i data-lucide="lock" class="w-4 h-4 text-slate-400" id="lock-icon"></i>
+                </div>
+                
+                <p class="text-sm text-slate-600 mb-4">
+                    ¡Magia! Aquí tienes el texto técnico para pedirle este diseño a la IA.
+                </p>
+
+                <button onclick="generateDesignPrompt()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-lg transition shadow-md flex justify-center items-center gap-2 mb-4">
+                    <i data-lucide="wand-2" class="w-4 h-4"></i> Generar Descripción Técnica
+                </button>
+
+                <!-- Resultado -->
+                <div id="result-container" class="hidden">
+                    <div class="bg-slate-50 border border-slate-200 p-4 rounded-lg relative group">
+                        <p id="final-design-prompt" class="text-slate-800 font-mono text-sm leading-relaxed"></p>
+                        <button onclick="copyDesignPrompt()" class="absolute top-2 right-2 text-slate-400 hover:text-pink-600 p-1"><i data-lucide="copy" class="w-4 h-4"></i></button>
+                    </div>
+                    <div class="mt-4">
+                        <label class="flex items-center gap-3 cursor-pointer group p-2">
+                            <input type="checkbox" id="check-final" class="checkbox-custom w-5 h-5 rounded border-slate-300 text-pink-600 focus:ring-pink-500 cursor-pointer task-checkbox">
+                            <span class="text-sm text-slate-700">Listo. Copié el prompt de diseño.</span>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        lucide.createIcons();
+        
+        // Elementos DOM
+        const progressFill = document.getElementById('progress-fill');
+        const progressText = document.getElementById('progress-text');
+        const step3 = document.getElementById('step-3');
+        const lockIcon = document.getElementById('lock-icon');
+
+        // Estado
+        let selectedStyle = null;
+        let layoutItems = [];
+
+        // Datos de Estilos (Prompt fragments)
+        const styles = {
+            'modern': "un estilo moderno y tecnológico (Tech/SaaS). Usa una paleta de colores azul vibrante y blanco limpio, tipografía Sans-Serif moderna (Inter o Roboto), bordes redondeados generosos, sombras suaves para profundidad y mucho espacio en blanco.",
+            'elegant': "un estilo elegante y premium. Usa una paleta de colores oscura (negro/gris carbón) con acentos dorados, tipografía Serif sofisticada para títulos, diseño minimalista y alto contraste.",
+            'playful': "un estilo divertido, creativo y amigable. Usa colores pastel vibrantes (rosa, morado, amarillo), tipografía redondeada o display, bordes negros gruesos (estilo neo-brutalismo suave) y formas geométricas de fondo."
+        };
+
+        // --- Lógica Actividad 1 (Estilos) ---
+        function selectStyle(styleKey) {
+            selectedStyle = styleKey;
+            
+            // Reset visual
+            document.querySelectorAll('.style-card').forEach(c => {
+                c.classList.remove('selected', 'ring-2', 'ring-pink-500', 'bg-pink-50');
+            });
+            
+            // Highlight selected
+            document.getElementById(`style-${styleKey}`).classList.add('selected');
+            
+            // Check checkbox
+            const check = document.getElementById('check-style');
+            check.checked = true;
+            check.parentElement.classList.add('opacity-100');
+            
+            updateProgress();
+        }
+
+        // --- Lógica Actividad 2 (Layout) ---
+        function addToLayout(componentName) {
+            layoutItems.push(componentName);
+            renderLayout();
+            
+            // Auto check
+            if (layoutItems.length > 0) {
+                document.getElementById('check-layout').checked = true;
+                updateProgress();
+            }
+        }
+
+        function clearLayout() {
+            layoutItems = [];
+            renderLayout();
+            document.getElementById('check-layout').checked = false;
+            updateProgress();
+        }
+
+        function renderLayout() {
+            const container = document.getElementById('layout-canvas');
+            
+            // Clear current view
+            container.innerHTML = '';
+            
+            if (layoutItems.length === 0) {
+                // Re-create the empty message
+                container.innerHTML = `
+                    <div class="text-center text-slate-400 text-xs italic py-10" id="empty-layout-msg">
+                        Tu página está vacía.<br>Agrega componentes desde la izquierda.
+                    </div>
+                `;
+                return;
+            }
+
+            // Render items
+            layoutItems.forEach((item, index) => {
+                const div = document.createElement('div');
+                div.className = 'bg-white border border-slate-300 p-2 rounded text-sm text-slate-700 flex justify-between items-center shadow-sm animate-pop-in';
+                div.innerHTML = `
+                    <span class="font-bold text-xs uppercase text-slate-400 mr-2">${index + 1}</span>
+                    <span class="flex-grow text-left">${item}</span>
+                    <button onclick="removeLayoutItem(${index})" class="text-red-300 hover:text-red-500">×</button>
+                `;
+                container.appendChild(div);
+            });
+        }
+        
+        function removeLayoutItem(index) {
+            layoutItems.splice(index, 1);
+            renderLayout();
+            if(layoutItems.length === 0) {
+                document.getElementById('check-layout').checked = false;
+                updateProgress();
+            }
+        }
+
+        // --- Lógica Actividad 3 (Generación) ---
+        function generateDesignPrompt() {
+            if(!selectedStyle || layoutItems.length === 0) {
+                alert("Por favor selecciona un estilo y agrega al menos un componente al layout.");
+                return;
+            }
+
+            const styleDescription = styles[selectedStyle];
+            const layoutList = layoutItems.join(" → ");
+
+            const fullPrompt = `Para el diseño visual, utiliza ${styleDescription}\n\nLa estructura de la página (Wireframe) debe seguir este orden vertical:\n${layoutList}.`;
+
+            document.getElementById('final-design-prompt').innerText = fullPrompt;
+            document.getElementById('result-container').classList.remove('hidden');
+        }
+
+        function copyDesignPrompt() {
+            const text = document.getElementById('final-design-prompt').innerText;
+            navigator.clipboard.writeText(text).then(() => alert("Prompt de diseño copiado"));
+        }
+
+        // --- Progreso Global ---
+        function updateProgress() {
+            let completed = 0;
+            const total = 3;
+
+            if (document.getElementById('check-style').checked) completed++;
+            if (document.getElementById('check-layout').checked) completed++;
+            if (document.getElementById('check-final').checked) completed++;
+
+            const percent = Math.round((completed / total) * 100);
+            progressFill.style.width = `${percent}%`;
+            progressText.innerText = `${percent}% Completado`;
+
+            // Desbloquear paso 3
+            if(document.getElementById('check-style').checked && document.getElementById('check-layout').checked) {
+                step3.classList.remove('opacity-50', 'pointer-events-none');
+                lockIcon.style.display = 'none';
+            }
+            
+            if(percent === 100) celebrate();
+        }
+
+        // Checkbox manual del paso 3
+        document.getElementById('check-final').addEventListener('change', updateProgress);
+
+        function celebrate() {
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#db2777', '#9333ea', '#f472b6']
+            });
+        }
+    </script>
+</body>
+</html>

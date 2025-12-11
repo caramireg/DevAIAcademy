@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taller: Requisitos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f0f9ff; }
+        .font-hand { font-family: 'Kalam', cursive; }
+        
+        .checkbox-custom { transition: all 0.2s ease; }
+        .checkbox-custom:checked { background-color: #2563eb; border-color: #2563eb; transform: scale(1.1); }
+        
+        #progress-fill { transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+
+        /* Estilos Inputs */
+        .input-story { 
+            width: 100%; 
+            border: 2px solid #bfdbfe; 
+            border-radius: 0.5rem; 
+            padding: 0.75rem; 
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+        .input-story:focus { 
+            outline: none; 
+            border-color: #2563eb; 
+            background-color: white;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        /* Estilos Sticky Note */
+        .sticky-note {
+            background: #fef3c7;
+            box-shadow: 2px 4px 6px rgba(0,0,0,0.1);
+            transform: rotate(-1deg);
+            transition: transform 0.2s;
+        }
+        .sticky-note:hover {
+            transform: rotate(0deg) scale(1.05);
+            z-index: 10;
+        }
+        .sticky-note:nth-child(2n) { background: #dbeafe; transform: rotate(1deg); }
+        .sticky-note:nth-child(3n) { background: #dcfce7; transform: rotate(-2deg); }
+        .sticky-note:nth-child(4n) { background: #fce7f3; transform: rotate(2deg); }
+
+        /* Animaciones */
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .pop-in { animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <div class="min-h-screen flex flex-col">
+        <!-- Header -->
+        <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+            <div class="max-w-3xl mx-auto p-4">
+                <div class="flex items-center justify-between mb-2">
+                    <h1 class="text-lg font-bold flex items-center gap-2 text-slate-800">
+                        <span class="bg-blue-100 text-blue-700 p-1 rounded"><i data-lucide="list-checks" class="w-5 h-5"></i></span>
+                        Taller de Requisitos
+                    </h1>
+                    <a href="modulo2.html" class="text-sm text-slate-500 hover:text-blue-600 font-medium">Volver a la Lección</a>
+                </div>
+                <!-- Barra de Progreso -->
+                <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                    <div id="progress-fill" class="bg-blue-600 h-full w-0 rounded-full"></div>
+                </div>
+                <div class="text-right mt-1">
+                    <span id="progress-text" class="text-xs font-bold text-slate-400">0% Completado</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-grow max-w-3xl mx-auto w-full p-6 space-y-12">
+
+            <!-- Actividad 1: Brainstorming (MEJORADA) -->
+            <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-24 h-24 bg-yellow-100 rounded-full -mr-12 -mt-12 opacity-50"></div>
+                
+                <h3 class="font-bold text-slate-800 mb-2 flex items-center gap-2 relative z-10">
+                    <span class="bg-blue-100 text-blue-700 text-xs px-2 py-0.5 rounded-full">Paso 1</span>
+                    Lluvia de Ideas
+                </h3>
+                <p class="text-sm text-slate-600 mb-4 relative z-10">
+                    1. Copia el prompt. 2. Pégalo en Gemini. 3. <strong>Registra aquí las mejores ideas</strong> que te dio la IA.
+                </p>
+                
+                <!-- Prompt Box -->
+                <div class="bg-slate-800 rounded-lg p-3 mb-6 relative group">
+                    <code class="text-cyan-300 font-mono text-xs block leading-relaxed pr-16">
+                        "Actúa como Consultor de Producto. Tengo una idea para [TU IDEA]. Dame una lista de 5 funcionalidades clave para la primera versión (MVP)."
+                    </code>
+                    <button onclick="copyPrompt('Actúa como Consultor de Producto. Tengo una idea para [TU IDEA]. Dame una lista de 5 funcionalidades clave para la primera versión (MVP).')" class="absolute top-2 right-2 bg-slate-600 hover:bg-slate-500 text-white text-xs px-2 py-1 rounded transition flex items-center gap-1">
+                        <i data-lucide="copy" class="w-3 h-3"></i> Copiar
+                    </button>
+                </div>
+
+                <!-- Herramienta de Registro de Ideas -->
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <div class="flex gap-2 mb-4">
+                        <input type="text" id="idea-input" class="flex-1 border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Escribe una idea aquí (ej: Login con Google)..." onkeypress="handleIdeaKey(event)">
+                        <button onclick="addIdea()" class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-lg text-sm font-bold shadow-sm flex items-center gap-1 transition">
+                            <i data-lucide="plus" class="w-4 h-4"></i> Agregar
+                        </button>
+                    </div>
+                    
+                    <!-- Muro de Post-its -->
+                    <div id="ideas-wall" class="grid grid-cols-2 sm:grid-cols-3 gap-3 min-h-[100px] p-2 bg-slate-200/50 rounded-lg border-dashed border-2 border-slate-300 items-start content-start">
+                        <div class="text-slate-400 text-xs text-center col-span-full py-8 italic" id="empty-wall-msg">
+                            Tu muro de ideas está vacío. ¡Agrega algunas!
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 flex items-center gap-2">
+                    <input type="checkbox" id="check-brainstorm" class="checkbox-custom w-5 h-5 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer task-checkbox">
+                    <span class="text-sm text-slate-700">He seleccionado mis ideas favoritas.</span>
+                </div>
+            </section>
+
+            <!-- Actividad 2: Historias de Usuario (MEJORADA) -->
+            <section class="bg-white rounded-xl shadow-lg border border-blue-100 overflow-hidden ring-1 ring-blue-50">
+                <div class="bg-gradient-to-r from-blue-600 to-cyan-500 p-5 text-white">
+                    <h3 class="font-bold flex items-center gap-2 text-lg">
+                        <i data-lucide="pen-tool" class="w-5 h-5"></i>
+                        Constructor de Historias
+                    </h3>
+                    <p class="text-blue-100 text-xs mt-1">Transforma esas ideas vagas en requisitos formales.</p>
+                </div>
+                
+                <div class="p-6">
+                    <!-- Explicación Visual -->
+                    <div class="bg-blue-50 rounded-lg p-4 mb-6 border border-blue-100">
+                        <h4 class="text-xs font-bold text-blue-800 uppercase mb-3 flex items-center gap-1">
+                            <i data-lucide="info" class="w-3 h-3"></i> La Fórmula Mágica
+                        </h4>
+                        <div class="flex flex-col sm:flex-row items-center gap-2 text-sm text-center sm:text-left">
+                            <div class="bg-white px-3 py-2 rounded shadow-sm border border-blue-200 w-full sm:w-auto">
+                                <span class="block text-xs text-slate-400 font-bold uppercase">Rol (Quién)</span>
+                                <span class="font-bold text-blue-700">Como [Cliente]</span>
+                            </div>
+                            <i data-lucide="plus" class="text-blue-300 w-4 h-4"></i>
+                            <div class="bg-white px-3 py-2 rounded shadow-sm border border-blue-200 w-full sm:w-auto">
+                                <span class="block text-xs text-slate-400 font-bold uppercase">Acción (Qué)</span>
+                                <span class="font-bold text-blue-700">Quiero [Ver saldo]</span>
+                            </div>
+                            <i data-lucide="plus" class="text-blue-300 w-4 h-4"></i>
+                            <div class="bg-white px-3 py-2 rounded shadow-sm border border-blue-200 w-full sm:w-auto">
+                                <span class="block text-xs text-slate-400 font-bold uppercase">Beneficio (Para qué)</span>
+                                <span class="font-bold text-blue-700">Para [Saber gastar]</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Formulario -->
+                    <div class="grid gap-6">
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Rol</label>
+                                <input type="text" id="user-role" class="input-story" placeholder="Ej: Administrador">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Acción</label>
+                                <input type="text" id="user-action" class="input-story" placeholder="Ej: descargar reporte en PDF">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Beneficio</label>
+                                <input type="text" id="user-benefit" class="input-story" placeholder="Ej: presentarlo en la reunión">
+                            </div>
+                        </div>
+
+                        <button onclick="generateStory()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-lg transition shadow-md flex justify-center items-center gap-2 group">
+                            <i data-lucide="wand-2" class="w-4 h-4 group-hover:rotate-12 transition-transform"></i> Generar Tarjeta
+                        </button>
+
+                        <!-- Resultado Visual -->
+                        <div id="story-result" class="hidden">
+                            <label class="block text-xs font-bold text-slate-400 uppercase mb-2 text-center">Tu Historia Generada</label>
+                            <div class="bg-white border-2 border-slate-200 p-6 rounded-xl shadow-lg relative group animate-fade-in max-w-md mx-auto transform rotate-1">
+                                <div class="absolute -top-3 left-1/2 -translate-x-1/2 w-16 h-4 bg-blue-200/50 rounded-full blur-sm"></div> <!-- Tape effect -->
+                                <div class="w-3 h-3 rounded-full bg-red-400 absolute top-4 left-4 border border-red-500"></div> <!-- Pin -->
+                                
+                                <p id="final-story-text" class="text-slate-800 font-medium font-hand text-xl leading-relaxed text-center mt-2"></p>
+                                
+                                <button onclick="copyStory()" class="absolute bottom-2 right-2 text-slate-400 hover:text-blue-600 transition p-2 bg-slate-50 rounded-full">
+                                    <i data-lucide="copy" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="mt-6 flex items-center justify-center gap-2">
+                                <input type="checkbox" id="check-story" class="checkbox-custom w-5 h-5 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer task-checkbox">
+                                <span class="text-sm text-slate-700">Historia completada correctamente.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Actividad 3: Checklist (MEJORADA) -->
+            <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 opacity-50 pointer-events-none transition-all duration-500" id="step-3">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="font-bold text-slate-800 flex items-center gap-2">
+                        <span class="bg-blue-100 text-blue-700 text-xs px-2 py-0.5 rounded-full">Paso 3</span>
+                        Checklist Técnica
+                    </h3>
+                    <i data-lucide="lock" class="w-4 h-4 text-slate-400" id="lock-icon"></i>
+                </div>
+                
+                <p class="text-sm text-slate-600 mb-4">
+                    Traduce tus historias en tareas. Agrega los ítems para construir tu lista final de desarrollo.
+                </p>
+
+                <!-- Constructor de Checklist -->
+                <div class="bg-white border border-slate-200 rounded-xl overflow-hidden">
+                    <div class="bg-slate-50 p-3 border-b border-slate-200 flex gap-2">
+                        <input type="text" id="task-input" class="flex-1 border border-slate-300 rounded px-3 py-1.5 text-sm focus:ring-1 focus:ring-blue-500 outline-none" placeholder="Nueva tarea (ej: Crear tabla usuarios en BD)..." onkeypress="handleTaskKey(event)">
+                        <button onclick="addTask()" class="bg-green-600 hover:bg-green-500 text-white px-3 py-1.5 rounded text-sm font-bold shadow-sm transition">
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <ul id="checklist-container" class="divide-y divide-slate-100 min-h-[50px]">
+                        <li class="p-4 text-center text-xs text-slate-400 italic" id="empty-list-msg">Lista vacía. Agrega tareas arriba.</li>
+                    </ul>
+                </div>
+
+                <div class="mt-4">
+                    <label class="flex items-center gap-3 cursor-pointer group p-2 rounded hover:bg-slate-50 transition">
+                        <input type="checkbox" id="check-checklist" class="checkbox-custom w-5 h-5 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer task-checkbox">
+                        <span class="text-sm text-slate-700">He creado mi Checklist de desarrollo.</span>
+                    </label>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        lucide.createIcons();
+        
+        // Elementos DOM
+        const checkboxes = document.querySelectorAll('.task-checkbox');
+        const progressFill = document.getElementById('progress-fill');
+        const progressText = document.getElementById('progress-text');
+        const step3 = document.getElementById('step-3');
+        const lockIcon = document.getElementById('lock-icon');
+
+        // Estado y Progreso
+        checkboxes.forEach(box => {
+            box.addEventListener('change', updateProgress);
+        });
+
+        function updateProgress() {
+            const total = 3;
+            // Verificar lógicamente el progreso
+            let completed = 0;
+            if (document.getElementById('check-brainstorm').checked) completed++;
+            if (document.getElementById('check-story').checked) completed++;
+            if (document.getElementById('check-checklist').checked) completed++;
+
+            const percent = Math.round((completed / total) * 100);
+            
+            progressFill.style.width = `${percent}%`;
+            progressText.innerText = `${percent}% Completado`;
+
+            // Desbloquear paso 3 si paso 2 está listo
+            if(document.getElementById('check-story').checked) {
+                step3.classList.remove('opacity-50', 'pointer-events-none');
+                lockIcon.style.display = 'none';
+            }
+
+            if(percent === 100) celebrate();
+        }
+
+        // --- Funciones Brainstorming ---
+        function handleIdeaKey(e) { if(e.key === 'Enter') addIdea(); }
+        
+        function addIdea() {
+            const input = document.getElementById('idea-input');
+            const text = input.value.trim();
+            if(!text) return;
+
+            document.getElementById('empty-wall-msg').style.display = 'none';
+            
+            const wall = document.getElementById('ideas-wall');
+            const note = document.createElement('div');
+            note.className = 'sticky-note p-3 rounded shadow-sm text-sm font-hand text-slate-700 min-h-[80px] flex items-center justify-center text-center pop-in relative group cursor-pointer';
+            note.innerHTML = `
+                ${text}
+                <button onclick="this.parentElement.remove()" class="absolute -top-1 -right-1 bg-red-400 text-white rounded-full w-4 h-4 flex items-center justify-center opacity-0 group-hover:opacity-100 transition text-[10px]">×</button>
+            `;
+            
+            wall.appendChild(note);
+            input.value = '';
+            
+            // Auto-check suggestion
+            const check = document.getElementById('check-brainstorm');
+            if(!check.checked && wall.children.length > 2) { 
+                // Sugerencia visual para marcar check si hay varias notas (opcional)
+            }
+        }
+
+        // --- Funciones Historia de Usuario ---
+        function generateStory() {
+            const role = document.getElementById('user-role').value || "...";
+            const action = document.getElementById('user-action').value || "...";
+            const benefit = document.getElementById('user-benefit').value || "...";
+
+            const story = `"Como ${role}, quiero ${action}, para ${benefit}."`;
+            
+            document.getElementById('final-story-text').innerText = story;
+            const resultDiv = document.getElementById('story-result');
+            resultDiv.classList.remove('hidden');
+            resultDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function copyPrompt(text) {
+            navigator.clipboard.writeText(text).then(() => alert("Prompt copiado al portapapeles"));
+        }
+
+        function copyStory() {
+            const text = document.getElementById('final-story-text').innerText;
+            navigator.clipboard.writeText(text).then(() => alert("Historia copiada"));
+        }
+
+        // --- Funciones Checklist ---
+        function handleTaskKey(e) { if(e.key === 'Enter') addTask(); }
+
+        function addTask() {
+            const input = document.getElementById('task-input');
+            const text = input.value.trim();
+            if(!text) return;
+
+            document.getElementById('empty-list-msg').style.display = 'none';
+            
+            const list = document.getElementById('checklist-container');
+            const item = document.createElement('li');
+            item.className = 'p-3 flex items-center gap-3 hover:bg-slate-50 transition group pop-in';
+            item.innerHTML = `
+                <input type="checkbox" class="w-4 h-4 rounded border-slate-300 text-green-600 focus:ring-green-500 cursor-pointer">
+                <span class="text-sm text-slate-700 flex-1">${text}</span>
+                <button onclick="this.parentElement.remove()" class="text-slate-300 hover:text-red-400 opacity-0 group-hover:opacity-100 transition"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+            `;
+            
+            list.appendChild(item);
+            input.value = '';
+            lucide.createIcons(); // Re-init icons for new element
+        }
+
+        function celebrate() {
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#2563eb', '#06b6d4', '#f59e0b']
+            });
+        }
+    </script>
+</body>
+</html>

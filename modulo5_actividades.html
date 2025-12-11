@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taller: Refinamiento</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #ecfdf5; } /* Green tint */
+        
+        .checkbox-custom { transition: all 0.2s ease; }
+        .checkbox-custom:checked { background-color: #059669; border-color: #059669; transform: scale(1.1); }
+        
+        #progress-fill { transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+
+        /* Estilos del Simulador de Bugs */
+        .buggy-interface {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            position: relative;
+            transition: all 0.5s;
+        }
+        
+        /* Estado Roto */
+        .broken .btn-action { 
+            background: #cbd5e1; 
+            color: #94a3b8; 
+            cursor: not-allowed; 
+            font-size: 0.7rem; 
+            padding: 2px;
+        }
+        .broken .hero-title {
+            color: #cbd5e1; /* Casi invisible */
+            font-size: 1rem;
+        }
+
+        /* Estado Arreglado */
+        .fixed .btn-action {
+            background: #10b981;
+            color: white;
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.4);
+        }
+        .fixed .hero-title {
+            color: #1e293b;
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+        
+        .fix-option {
+            border: 1px solid #cbd5e1;
+            transition: all 0.2s;
+        }
+        .fix-option:hover { border-color: #10b981; background: #f0fdf4; }
+        .fix-option.selected { border-color: #10b981; background: #dcfce7; ring: 2px solid #10b981; }
+        .fix-option.wrong { border-color: #ef4444; background: #fef2f2; }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <div class="min-h-screen flex flex-col">
+        <!-- Header -->
+        <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+            <div class="max-w-4xl mx-auto p-4">
+                <div class="flex items-center justify-between mb-2">
+                    <h1 class="text-lg font-bold flex items-center gap-2 text-slate-800">
+                        <span class="bg-green-100 text-green-700 p-1 rounded"><i data-lucide="bug" class="w-5 h-5"></i></span>
+                        Cazador de Bugs
+                    </h1>
+                    <a href="modulo5.html" class="text-sm text-slate-500 hover:text-green-600 font-medium">Volver a la Lección</a>
+                </div>
+                <!-- Barra de Progreso -->
+                <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                    <div id="progress-fill" class="bg-green-600 h-full w-0 rounded-full"></div>
+                </div>
+                <div class="text-right mt-1">
+                    <span id="progress-text" class="text-xs font-bold text-slate-400">0% Completado</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-grow max-w-4xl mx-auto w-full p-6 space-y-12">
+
+            <!-- INTRO -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                <h2 class="font-bold text-lg mb-2">Misión: Reparar la Interfaz</h2>
+                <p class="text-slate-600 text-sm">
+                    La IA generó un código, pero tiene errores visuales. Tu trabajo es identificar el problema y seleccionar el <strong>Prompt de Iteración</strong> correcto para arreglarlo.
+                </p>
+            </div>
+
+            <!-- NIVEL 1: El Botón Triste -->
+            <section class="grid md:grid-cols-2 gap-8 items-start">
+                
+                <!-- La Interfaz Rota -->
+                <div class="bg-slate-100 p-4 rounded-xl border border-slate-300">
+                    <h3 class="text-xs font-bold text-slate-500 uppercase mb-2 text-center">Vista Previa (Navegador)</h3>
+                    <div id="preview-1" class="buggy-interface broken flex flex-col items-center justify-center h-48 bg-white">
+                        <h1 class="hero-title mb-4">Bienvenido a mi Web</h1>
+                        <button class="btn-action">Click</button>
+                    </div>
+                    <div id="feedback-1" class="hidden mt-2 text-center text-xs font-bold text-green-600 animate-bounce">
+                        ¡Arreglado! ✨
+                    </div>
+                </div>
+
+                <!-- Consola de Comandos -->
+                <div>
+                    <h3 class="font-bold text-slate-800 mb-4 flex items-center gap-2">
+                        <span class="bg-red-100 text-red-600 text-xs px-2 py-0.5 rounded-full">Problema 1</span>
+                        El botón es invisible y triste
+                    </h3>
+                    <p class="text-sm text-slate-600 mb-4">¿Qué le dices a la IA?</p>
+
+                    <div class="space-y-3">
+                        <button onclick="checkFix(1, 'A', this)" class="fix-option w-full p-3 rounded-lg text-left text-sm text-slate-700">
+                            A. "El diseño es feo, cámbialo."
+                        </button>
+                        <button onclick="checkFix(1, 'B', this)" class="fix-option w-full p-3 rounded-lg text-left text-sm text-slate-700">
+                            B. "Haz el botón más grande, color verde esmeralda, texto blanco y bordes redondeados."
+                        </button>
+                        <button onclick="checkFix(1, 'C', this)" class="fix-option w-full p-3 rounded-lg text-left text-sm text-slate-700">
+                            C. "Agrega más botones."
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- NIVEL 2: El Título Fantasma (Desbloqueable) -->
+            <section id="level-2" class="grid md:grid-cols-2 gap-8 items-start opacity-50 pointer-events-none transition-all duration-500">
+                
+                <!-- La Interfaz Rota 2 -->
+                <div class="bg-slate-100 p-4 rounded-xl border border-slate-300">
+                    <h3 class="text-xs font-bold text-slate-500 uppercase mb-2 text-center">Vista Previa (Navegador)</h3>
+                    <div id="preview-2" class="buggy-interface broken flex flex-col items-center justify-center h-48 bg-slate-900">
+                        <!-- El texto es gris oscuro sobre fondo negro, casi invisible -->
+                        <h1 class="hero-title" style="color: #1e293b;">Título Invisible</h1> 
+                        <p class="text-slate-600 text-xs mt-2">Subtítulo apenas visible</p>
+                    </div>
+                    <div id="feedback-2" class="hidden mt-2 text-center text-xs font-bold text-green-600 animate-bounce">
+                        ¡Legibilidad Restaurada! 👓
+                    </div>
+                </div>
+
+                <!-- Consola de Comandos 2 -->
+                <div>
+                    <h3 class="font-bold text-slate-800 mb-4 flex items-center gap-2">
+                        <span class="bg-red-100 text-red-600 text-xs px-2 py-0.5 rounded-full">Problema 2</span>
+                        Falta de Contraste
+                    </h3>
+                    <p class="text-sm text-slate-600 mb-4">El fondo es oscuro y las letras también. No se lee nada.</p>
+
+                    <div class="space-y-3">
+                        <button onclick="checkFix(2, 'A', this)" class="fix-option w-full p-3 rounded-lg text-left text-sm text-slate-700">
+                            A. "Cambia el color del texto a blanco brillante para que contraste con el fondo oscuro."
+                        </button>
+                        <button onclick="checkFix(2, 'B', this)" class="fix-option w-full p-3 rounded-lg text-left text-sm text-slate-700">
+                            B. "Borra el título."
+                        </button>
+                        <button onclick="checkFix(2, 'C', this)" class="fix-option w-full p-3 rounded-lg text-left text-sm text-slate-700">
+                            C. "Pon una imagen de fondo."
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Final: Checklist de Lanzamiento -->
+            <section id="final-step" class="bg-white rounded-xl shadow-lg border border-green-100 p-8 text-center opacity-50 pointer-events-none transition-all duration-500 hidden">
+                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="rocket" class="w-8 h-8 text-green-600"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-slate-900 mb-2">¡Curso Completado!</h2>
+                <p class="text-slate-600 mb-6">
+                    Has aprendido a diseñar, estructurar, construir y refinar software usando IA.
+                </p>
+                <div class="flex justify-center gap-4">
+                    <a href="index.html" class="bg-slate-900 text-white px-6 py-3 rounded-full font-bold hover:bg-slate-800 transition">
+                        Volver al Inicio
+                    </a>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        lucide.createIcons();
+        
+        // Estado
+        const progressFill = document.getElementById('progress-fill');
+        const progressText = document.getElementById('progress-text');
+        
+        let completedLevels = 0;
+
+        function checkFix(level, option, btn) {
+            // Respuestas Correctas: Nivel 1 -> B, Nivel 2 -> A
+            const correctAnswers = { 1: 'B', 2: 'A' };
+            const isCorrect = correctAnswers[level] === option;
+
+            // Reset estilos hermanos
+            const parent = btn.parentElement;
+            Array.from(parent.children).forEach(child => {
+                child.classList.remove('selected', 'wrong', 'bg-red-50', 'bg-green-50');
+            });
+
+            if (isCorrect) {
+                btn.classList.add('selected');
+                fixInterface(level);
+                updateProgress(level);
+            } else {
+                btn.classList.add('wrong');
+                alert("Mmm, ese prompt no parece muy específico o útil. Intenta otra opción.");
+            }
+        }
+
+        function fixInterface(level) {
+            const preview = document.getElementById(`preview-${level}`);
+            const feedback = document.getElementById(`feedback-${level}`);
+            
+            // Aplicar clase .fixed para animar cambios CSS
+            preview.classList.remove('broken');
+            preview.classList.add('fixed');
+
+            // Feedback visual específico
+            if(level === 2) {
+                const title = preview.querySelector('h1');
+                title.style.color = '#ffffff'; // Blanco explícito
+                const sub = preview.querySelector('p');
+                sub.style.color = '#cbd5e1'; // Gris claro
+            }
+
+            feedback.classList.remove('hidden');
+        }
+
+        function updateProgress(level) {
+            // Evitar doble conteo
+            if (level <= completedLevels) return;
+            
+            completedLevels = level;
+            const total = 2;
+            const percent = Math.round((completedLevels / total) * 100);
+
+            progressFill.style.width = `${percent}%`;
+            progressText.innerText = `${percent}% Completado`;
+
+            if (level === 1) {
+                // Desbloquear Nivel 2
+                const lvl2 = document.getElementById('level-2');
+                lvl2.classList.remove('opacity-50', 'pointer-events-none');
+                // Scroll suave
+                setTimeout(() => lvl2.scrollIntoView({behavior: 'smooth', block: 'center'}), 500);
+            } else if (level === 2) {
+                // Finalizar
+                const finalStep = document.getElementById('final-step');
+                finalStep.classList.remove('hidden', 'opacity-50', 'pointer-events-none');
+                setTimeout(() => {
+                    finalStep.scrollIntoView({behavior: 'smooth'});
+                    celebrate();
+                }, 500);
+            }
+        }
+
+        function celebrate() {
+            confetti({
+                particleCount: 300,
+                spread: 120,
+                origin: { y: 0.6 },
+                colors: ['#10b981', '#34d399', '#fcd34d']
+            });
+        }
+    </script>
+</body>
+</html>

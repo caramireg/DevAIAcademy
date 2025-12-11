@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevAI Academy: Crea Software con IA</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Iconos Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Fuente Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        
+        /* Animaciones suaves */
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        /* Gradiente de texto */
+        .text-gradient {
+            background: linear-gradient(to right, #4f46e5, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Animación del Modal */
+        #video-modal {
+            transition: opacity 0.3s ease;
+        }
+        #video-modal.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        #video-modal:not(.hidden) {
+            opacity: 1;
+            pointer-events: auto;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+    <!-- Barra de Navegación -->
+    <nav class="bg-white/90 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-2">
+                    <div class="bg-indigo-600 p-1.5 rounded-lg shadow-sm">
+                        <i data-lucide="cpu" class="text-white w-6 h-6"></i>
+                    </div>
+                    <span class="font-bold text-xl tracking-tight text-slate-900">DevAI Academy</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#inicio" class="text-slate-600 hover:text-indigo-600 font-medium transition">Inicio</a>
+                    <a href="#modulos" class="text-slate-600 hover:text-indigo-600 font-medium transition">Módulos</a>
+                    <a href="#recursos" class="text-slate-600 hover:text-indigo-600 font-medium transition">Recursos</a>
+                </div>
+                <button class="bg-slate-900 hover:bg-slate-800 text-white px-5 py-2 rounded-full text-sm font-medium transition shadow-md">
+                    Acceder
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sección Hero (Principal) -->
+    <header id="inicio" class="relative overflow-hidden bg-white pt-16 pb-24 lg:pt-32 lg:pb-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Contenido de Texto -->
+                <div class="text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 text-sm font-semibold mb-6">
+                        <span class="relative flex h-2 w-2">
+                          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
+                          <span class="relative inline-flex rounded-full h-2 w-2 bg-indigo-500"></span>
+                        </span>
+                        Nueva Metodología 2024
+                    </div>
+                    <h1 class="text-5xl lg:text-7xl font-extrabold text-slate-900 tracking-tight mb-6 leading-tight">
+                        Programa tu idea <br>
+                        <span class="text-gradient">sin escribir código</span>
+                    </h1>
+                    <p class="mt-4 text-xl text-slate-500 mb-8 max-w-lg mx-auto lg:mx-0">
+                        Una guía paso a paso para no programadores. Utiliza la Inteligencia Artificial como tu equipo de desarrollo personal.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <button onclick="document.getElementById('modulos').scrollIntoView({behavior: 'smooth'})" class="flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white px-8 py-4 rounded-xl text-lg font-bold transition shadow-lg hover:shadow-indigo-200 group">
+                            Comenzar Ruta
+                            <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+                        
+                        <button onclick="openVideoModal()" class="flex items-center justify-center gap-2 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 px-8 py-4 rounded-xl text-lg font-medium transition hover:shadow-md">
+                            <i data-lucide="play-circle" class="w-5 h-5 text-indigo-600"></i>
+                            Ver Video Demo
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Imagen Hero -->
+                <div class="relative flex justify-center lg:justify-end">
+                    <div class="relative w-full max-w-lg aspect-square">
+                        <div class="absolute top-0 -left-4 w-72 h-72 bg-purple-200 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob"></div>
+                        <div class="absolute top-0 -right-4 w-72 h-72 bg-yellow-200 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob animation-delay-2000"></div>
+                        <div class="absolute -bottom-8 left-20 w-72 h-72 bg-pink-200 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob animation-delay-4000"></div>
+                        
+                        <img 
+                            src="images/hero_main.png" 
+                            onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'w-full h-full bg-slate-100 rounded-3xl flex items-center justify-center text-slate-400 border-2 border-dashed border-slate-300\'><div class=\'text-center p-6\'><i data-lucide=\'image\' class=\'w-12 h-12 mx-auto mb-2 opacity-50\'></i><p>Imagen hero_main.png no encontrada</p></div></div>'; lucide.createIcons();"
+                            alt="Colaboración Humano-IA" 
+                            class="relative rounded-3xl shadow-2xl transform rotate-2 hover:rotate-0 transition duration-500 border-4 border-white object-cover w-full h-full bg-white"
+                        >
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sección de Módulos -->
+    <section id="modulos" class="py-24 bg-slate-50 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-indigo-600 font-semibold tracking-wider uppercase text-sm">Plan de Estudios</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mt-2">Tu Ruta de Aprendizaje</h2>
+                <p class="mt-4 text-slate-600 max-w-2xl mx-auto">
+                    Hemos dividido el proceso complejo de desarrollo de software en 6 módulos digeribles y prácticos.
+                </p>
+            </div>
+
+            <!-- Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Módulo 0 -->
+                <a href="modulo0.html" class="group block h-full">
+                    <article class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm h-full card-hover flex flex-col">
+                        <div class="h-48 bg-slate-100 relative overflow-hidden group-hover:opacity-90 transition">
+                            <img 
+                                src="images/mod_intro.png" 
+                                onerror="this.src='https://placehold.co/600x400/f8fafc/94a3b8?text=Modulo+0+Intro'"
+                                alt="Introducción" 
+                                class="w-full h-full object-cover transform group-hover:scale-105 transition duration-700"
+                            >
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-2.5 py-1 bg-slate-100 text-slate-600 text-xs font-bold uppercase tracking-wide rounded-md">Inicio</span>
+                                <i data-lucide="home" class="w-5 h-5 text-slate-400"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-2 group-hover:text-indigo-600 transition">Introducción</h3>
+                            <p class="text-slate-500 text-sm mb-6 flex-grow">
+                                Cambiando el "Chip". Entiende tu nuevo rol como arquitecto de software y configura tu entorno.
+                            </p>
+                            <div class="pt-4 border-t border-slate-100 flex items-center text-slate-900 text-sm font-semibold group-hover:text-indigo-600 transition">
+                                Empezar Módulo <i data-lucide="arrow-right" class="w-4 h-4 ml-auto"></i>
+                            </div>
+                        </div>
+                    </article>
+                </a>
+
+                <!-- Módulo 1 -->
+                <a href="modulo1.html" class="group block h-full">
+                    <article class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm h-full card-hover flex flex-col">
+                        <div class="h-48 bg-indigo-50 relative overflow-hidden group-hover:opacity-90 transition">
+                            <img 
+                                src="images/mod_prompts.png" 
+                                onerror="this.src='https://placehold.co/600x400/e0e7ff/4338ca?text=Modulo+1+Prompts'"
+                                alt="Ingeniería de Prompts" 
+                                class="w-full h-full object-cover transform group-hover:scale-105 transition duration-700"
+                            >
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-2.5 py-1 bg-indigo-100 text-indigo-700 text-xs font-bold uppercase tracking-wide rounded-md">Fase 1</span>
+                                <i data-lucide="message-square" class="w-5 h-5 text-indigo-400"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-2 group-hover:text-indigo-600 transition">Ingeniería de Prompts</h3>
+                            <p class="text-slate-500 text-sm mb-6 flex-grow">
+                                El arte de pedir. Aprende la estructura perfecta para comunicarte efectivamente con la IA.
+                            </p>
+                            <div class="pt-4 border-t border-slate-100 flex items-center text-slate-900 text-sm font-semibold group-hover:text-indigo-600 transition">
+                                Ver Lección <i data-lucide="arrow-right" class="w-4 h-4 ml-auto"></i>
+                            </div>
+                        </div>
+                    </article>
+                </a>
+
+                <!-- Módulo 2 -->
+                <a href="modulo2.html" class="group block h-full">
+                    <article class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm h-full card-hover flex flex-col">
+                        <div class="h-48 bg-blue-50 relative overflow-hidden group-hover:opacity-90 transition">
+                            <img 
+                                src="images/mod_requisitos.png" 
+                                onerror="this.src='https://placehold.co/600x400/dbeafe/1d4ed8?text=Modulo+2+Requisitos'"
+                                alt="Requisitos" 
+                                class="w-full h-full object-cover transform group-hover:scale-105 transition duration-700"
+                            >
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-2.5 py-1 bg-blue-100 text-blue-700 text-xs font-bold uppercase tracking-wide rounded-md">Fase 2</span>
+                                <i data-lucide="list-checks" class="w-5 h-5 text-blue-400"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-2 group-hover:text-blue-600 transition">Levantamiento</h3>
+                            <p class="text-slate-500 text-sm mb-6 flex-grow">
+                                Definiendo el "Qué". Uso de IA para lluvia de ideas y definición de funcionalidades clave.
+                            </p>
+                            <div class="pt-4 border-t border-slate-100 flex items-center text-slate-900 text-sm font-semibold group-hover:text-blue-600 transition">
+                                Ver Lección <i data-lucide="arrow-right" class="w-4 h-4 ml-auto"></i>
+                            </div>
+                        </div>
+                    </article>
+                </a>
+
+                <!-- Módulo 3 -->
+                <a href="modulo3.html" class="group block h-full">
+                    <article class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm h-full card-hover flex flex-col">
+                        <div class="h-48 bg-pink-50 relative overflow-hidden group-hover:opacity-90 transition">
+                            <img 
+                                src="images/mod_diseno.png" 
+                                onerror="this.src='https://placehold.co/600x400/fce7f3/be185d?text=Modulo+3+Diseño'"
+                                alt="Diseño Visual" 
+                                class="w-full h-full object-cover transform group-hover:scale-105 transition duration-700"
+                            >
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-2.5 py-1 bg-pink-100 text-pink-700 text-xs font-bold uppercase tracking-wide rounded-md">Fase 3</span>
+                                <i data-lucide="layout" class="w-5 h-5 text-pink-400"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-2 group-hover:text-pink-600 transition">Diseño Visual</h3>
+                            <p class="text-slate-500 text-sm mb-6 flex-grow">
+                                Imaginando la interfaz. Estructuras, colores y estilos visuales sin necesidad de ser diseñador.
+                            </p>
+                            <div class="pt-4 border-t border-slate-100 flex items-center text-slate-900 text-sm font-semibold group-hover:text-pink-600 transition">
+                                Ver Lección <i data-lucide="arrow-right" class="w-4 h-4 ml-auto"></i>
+                            </div>
+                        </div>
+                    </article>
+                </a>
+
+                <!-- Módulo 4 -->
+                <a href="modulo4.html" class="group block h-full">
+                    <article class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm h-full card-hover flex flex-col">
+                        <div class="h-48 bg-orange-50 relative overflow-hidden group-hover:opacity-90 transition">
+                            <img 
+                                src="images/mod_construccion.png" 
+                                onerror="this.src='https://placehold.co/600x400/ffedd5/c2410c?text=Modulo+4+Construccion'"
+                                alt="Construcción" 
+                                class="w-full h-full object-cover transform group-hover:scale-105 transition duration-700"
+                            >
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-2.5 py-1 bg-orange-100 text-orange-700 text-xs font-bold uppercase tracking-wide rounded-md">Fase 4</span>
+                                <i data-lucide="code-2" class="w-5 h-5 text-orange-400"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-2 group-hover:text-orange-600 transition">Construcción</h3>
+                            <p class="text-slate-500 text-sm mb-6 flex-grow">
+                                Manos a la obra. Generando código HTML funcional y responsive con Gemini Canvas.
+                            </p>
+                            <div class="pt-4 border-t border-slate-100 flex items-center text-slate-900 text-sm font-semibold group-hover:text-orange-600 transition">
+                                Ver Lección <i data-lucide="arrow-right" class="w-4 h-4 ml-auto"></i>
+                            </div>
+                        </div>
+                    </article>
+                </a>
+
+                <!-- Módulo 5 -->
+                <a href="modulo5.html" class="group block h-full">
+                    <article class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm h-full card-hover flex flex-col">
+                        <div class="h-48 bg-green-50 relative overflow-hidden group-hover:opacity-90 transition">
+                            <img 
+                                src="images/mod_refinamiento.png" 
+                                onerror="this.src='https://placehold.co/600x400/dcfce7/15803d?text=Modulo+5+Refinamiento'"
+                                alt="Refinamiento" 
+                                class="w-full h-full object-cover transform group-hover:scale-105 transition duration-700"
+                            >
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-2.5 py-1 bg-green-100 text-green-700 text-xs font-bold uppercase tracking-wide rounded-md">Fase 5</span>
+                                <i data-lucide="bug" class="w-5 h-5 text-green-400"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-2 group-hover:text-green-600 transition">Refinamiento</h3>
+                            <p class="text-slate-500 text-sm mb-6 flex-grow">
+                                Pulir y mejorar. Debugging, corrección de errores y ajustes finales para el lanzamiento.
+                            </p>
+                            <div class="pt-4 border-t border-slate-100 flex items-center text-slate-900 text-sm font-semibold group-hover:text-green-600 transition">
+                                Ver Lección <i data-lucide="arrow-right" class="w-4 h-4 ml-auto"></i>
+                            </div>
+                        </div>
+                    </article>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Recursos (NUEVA) -->
+    <section id="recursos" class="py-20 bg-white border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-slate-900">Recursos Adicionales</h2>
+                <p class="mt-4 text-slate-600">Material de apoyo para reforzar tu aprendizaje.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <!-- Card Guía -->
+                <div class="bg-indigo-50 rounded-2xl p-8 border border-indigo-100 flex items-start gap-4">
+                    <div class="bg-indigo-600 p-3 rounded-xl text-white">
+                        <i data-lucide="book-open" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Guía Complementaria</h3>
+                        <p class="text-slate-600 text-sm mb-4">
+                            Manual completo en PDF con teoría ampliada, glosario técnico y mejores prácticas.
+                        </p>
+                        <!-- Enlace al PDF solicitado -->
+                        <a href="Creación_de_Aplicaciones_con_IA.pdf" target="_blank" class="text-indigo-600 font-bold hover:underline flex items-center">
+                            Leer Guía (PDF) <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card Video -->
+                <div class="bg-orange-50 rounded-2xl p-8 border border-orange-100 flex items-start gap-4">
+                    <div class="bg-orange-600 p-3 rounded-xl text-white">
+                        <i data-lucide="video" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Video Introductorio</h3>
+                        <p class="text-slate-600 text-sm mb-4">
+                            Repasa los conceptos básicos de la Ingeniería de Prompts en este video demo.
+                        </p>
+                        <button onclick="openVideoModal()" class="text-orange-600 font-bold hover:underline flex items-center">
+                            Ver Video <i data-lucide="play-circle" class="w-4 h-4 ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-300 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center gap-3 mb-6 md:mb-0">
+                    <div class="bg-indigo-900 p-1.5 rounded-lg">
+                        <i data-lucide="cpu" class="text-indigo-400 w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="font-bold text-white text-lg block">DevAI Academy</span>
+                        <span class="text-xs text-slate-500">Empoderando creadores</span>
+                    </div>
+                </div>
+                <div class="flex space-x-8 text-sm font-medium">
+                    <a href="#" class="hover:text-white transition">Términos</a>
+                    <a href="#" class="hover:text-white transition">Privacidad</a>
+                    <a href="#" class="hover:text-white transition">Soporte</a>
+                </div>
+            </div>
+            <div class="mt-8 pt-8 border-t border-slate-800 text-center">
+                <p class="text-xs text-slate-500">
+                    &copy; 2024 DevAI Academy. Imágenes y contenido generado con asistencia de IA.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL DE VIDEO -->
+    <div id="video-modal" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-sm hidden" onclick="closeVideoModal(event)">
+        <div class="relative w-full max-w-4xl mx-4 bg-black rounded-2xl shadow-2xl overflow-hidden animate-pop-in">
+            <!-- Botón Cerrar -->
+            <button onclick="closeVideoModal(event, true)" class="absolute top-4 right-4 z-10 text-white/70 hover:text-white bg-black/50 hover:bg-black/70 rounded-full p-2 transition">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+            
+            <!-- Video Player -->
+            <div class="aspect-video bg-black flex items-center justify-center">
+                <video id="demo-video" controls class="w-full h-full rounded-lg" poster="images/hero_main.png">
+                    <!-- Ruta específica solicitada -->
+                    <source src="images/Ingeniería_de_Prompts.mp4" type="video/mp4">
+                    Tu navegador no soporta la reproducción de video.
+                </video>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Inicializar iconos de Lucide
+        lucide.createIcons();
+
+        // Lógica del Modal de Video
+        const modal = document.getElementById('video-modal');
+        const video = document.getElementById('demo-video');
+
+        function openVideoModal() {
+            modal.classList.remove('hidden');
+            // Intentar reproducir automáticamente al abrir
+            video.play().catch(e => console.log("Autoplay prevenido por navegador", e));
+        }
+
+        function closeVideoModal(event, force = false) {
+            // Cerrar solo si se hace clic en el fondo (overlay) o en el botón de cerrar
+            if (force || event.target === modal) {
+                modal.classList.add('hidden');
+                video.pause();
+                video.currentTime = 0; // Reiniciar video
+            }
+        }
+
+        // Cerrar con tecla Escape
+        document.addEventListener('keydown', function(event) {
+            if (event.key === "Escape" && !modal.classList.contains('hidden')) {
+                closeVideoModal(event, true);
+            }
+        });
+    </script>
+</body>
+</html>

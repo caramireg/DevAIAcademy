@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 4: Construcción de Código</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .text-gradient {
+            background: linear-gradient(to right, #f97316, #ea580c); /* Orange tones */
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .blob {
+            position: absolute;
+            filter: blur(40px);
+            z-index: -1;
+            opacity: 0.4;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- Navegación -->
+    <nav class="bg-white/90 backdrop-blur border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 text-slate-600 hover:text-orange-600 transition">
+                <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                <span class="font-medium hidden sm:inline">Volver al Inicio</span>
+            </a>
+            <div class="flex items-center gap-3">
+                <span class="text-sm font-bold text-slate-500 uppercase tracking-wider">Fase 4</span>
+                <span class="text-sm font-bold text-orange-600 bg-orange-50 px-3 py-1 rounded-full border border-orange-100">Construcción</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenido Principal -->
+    <main class="max-w-5xl mx-auto px-4 py-12 relative overflow-hidden">
+        
+        <!-- Decoración de fondo -->
+        <div class="blob bg-orange-300 w-96 h-96 rounded-full top-0 -left-20 mix-blend-multiply"></div>
+        <div class="blob bg-yellow-300 w-96 h-96 rounded-full bottom-0 -right-20 mix-blend-multiply"></div>
+
+        <!-- Encabezado -->
+        <header class="text-center mb-16">
+            <h1 class="text-4xl md:text-6xl font-extrabold text-slate-900 mb-6 leading-tight">
+                La Magia del <br><span class="text-gradient">Ensamblaje</span>
+            </h1>
+            <p class="text-xl text-slate-600 max-w-2xl mx-auto">
+                Llegó la hora de la verdad. Aprende a fusionar tus requisitos y diseño en un "Mega Prompt" para que la IA escriba el código por ti.
+            </p>
+        </header>
+
+        <!-- SECCIÓN: LA ANALOGÍA LEGO -->
+        <section class="bg-white rounded-3xl shadow-xl border border-orange-100 overflow-hidden mb-24 relative group">
+            <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-orange-500 to-yellow-500"></div>
+            
+            <div class="grid md:grid-cols-2">
+                <!-- Lado Visual -->
+                <div class="bg-slate-100 relative h-80 md:h-auto overflow-hidden">
+                    <img src="images/mod4_lego_build.png" 
+                         onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'w-full h-full bg-orange-50 flex flex-col items-center justify-center text-orange-400 p-8 text-center\'><i data-lucide=\'blocks\' class=\'w-16 h-16 mb-4 opacity-50\'></i><p>Imagen: mod4_lego_build.png</p></div>';"
+                         class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
+                         alt="Construcción Lego">
+                </div>
+
+                <!-- Lado Explicativo -->
+                <div class="p-8 md:p-12 flex flex-col justify-center">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="bg-orange-100 p-3 rounded-2xl">
+                            <i data-lucide="hammer" class="w-8 h-8 text-orange-600"></i>
+                        </div>
+                        <h2 class="text-2xl md:text-3xl font-bold text-slate-900">No escribas, ensambla.</h2>
+                    </div>
+                    
+                    <p class="text-slate-600 text-lg mb-6 leading-relaxed">
+                        Antes, programar era como fabricar ladrillos de arcilla uno por uno. Hoy, programar con IA es como tener una caja de piezas listas para usar.
+                    </p>
+                    <p class="text-slate-600 mb-6">
+                        Tu trabajo no es saber cómo se fabrica el plástico del bloque, sino saber <strong>qué bloque va encima de cuál</strong> para construir el castillo.
+                    </p>
+
+                    <div class="bg-orange-50 border-l-4 border-orange-500 p-4 rounded text-sm text-orange-800 italic">
+                        "La IA es tu Impresora 3D de software. Tú le das el plano (Prompt), y ella imprime las capas (Código)."
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN TÉCNICA VISUAL: Anatomía HTML -->
+        <div class="text-center mb-12">
+            <span class="bg-slate-100 text-slate-600 px-4 py-1 rounded-full text-sm font-bold uppercase tracking-widest">Lo Básico</span>
+            <h2 class="text-3xl font-bold text-slate-900 mt-4">¿Qué te va a entregar la IA?</h2>
+            <p class="text-slate-500 mt-2">Te dará un archivo HTML. Imagínalo como una casa.</p>
+        </div>
+
+        <section class="grid md:grid-cols-3 gap-8 mb-24">
+            <!-- HEAD -->
+            <article class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-blue-300 transition group text-center">
+                <div class="w-16 h-16 mx-auto bg-blue-100 rounded-full flex items-center justify-center text-blue-600 mb-4 group-hover:scale-110 transition">
+                    <i data-lucide="brain-circuit" class="w-8 h-8"></i>
+                </div>
+                <h3 class="text-xl font-bold text-slate-800 mb-2">&lt;head&gt;</h3>
+                <p class="text-sm text-blue-600 font-bold mb-2">El Cerebro / Instalaciones</p>
+                <p class="text-sm text-slate-500">
+                    Aquí va lo que NO se ve pero hace que funcione: estilos (pintura), conexiones externas y título de la pestaña.
+                </p>
+            </article>
+
+            <!-- BODY -->
+            <article class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-green-300 transition group text-center">
+                <div class="w-16 h-16 mx-auto bg-green-100 rounded-full flex items-center justify-center text-green-600 mb-4 group-hover:scale-110 transition">
+                    <i data-lucide="layout-dashboard" class="w-8 h-8"></i>
+                </div>
+                <h3 class="text-xl font-bold text-slate-800 mb-2">&lt;body&gt;</h3>
+                <p class="text-sm text-green-600 font-bold mb-2">El Cuerpo / Muebles</p>
+                <p class="text-sm text-slate-500">
+                    Aquí va todo lo que el usuario VE: botones, textos, imágenes, tarjetas y formularios.
+                </p>
+            </article>
+
+            <!-- SCRIPT -->
+            <article class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-purple-300 transition group text-center">
+                <div class="w-16 h-16 mx-auto bg-purple-100 rounded-full flex items-center justify-center text-purple-600 mb-4 group-hover:scale-110 transition">
+                    <i data-lucide="zap" class="w-8 h-8"></i>
+                </div>
+                <h3 class="text-xl font-bold text-slate-800 mb-2">&lt;script&gt;</h3>
+                <p class="text-sm text-purple-600 font-bold mb-2">La Electricidad / Acción</p>
+                <p class="text-sm text-slate-500">
+                    Suele ir al final. Es la magia que hace que los botones funcionen, que aparezcan alertas o que se guarden datos.
+                </p>
+            </article>
+        </section>
+
+        <!-- CTA Actividades -->
+        <section class="mt-16 bg-gradient-to-br from-slate-900 to-slate-800 rounded-3xl p-8 md:p-12 text-center text-white relative overflow-hidden">
+            <div class="relative z-10">
+                <h2 class="text-3xl font-bold mb-4">El Ensamblador Maestro</h2>
+                <p class="text-slate-300 mb-8 max-w-lg mx-auto">
+                    Es hora de fusionar todo. Hemos creado una herramienta que toma tus requisitos y diseño para generar el <strong>Prompt Definitivo</strong>.
+                </p>
+                <a href="modulo4_actividades.html" class="inline-flex items-center bg-orange-600 hover:bg-orange-500 text-white font-bold py-4 px-8 rounded-full transition shadow-lg hover:scale-105 transform hover:shadow-orange-500/50">
+                    <i data-lucide="code" class="w-5 h-5 mr-2"></i>
+                    Generar Código
+                </a>
+            </div>
+            <!-- Decoración -->
+            <div class="absolute top-0 right-0 w-64 h-64 bg-orange-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse"></div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-8 text-center text-slate-500 text-sm">
+        DevAI Academy - Módulo 4: Construcción
+    </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

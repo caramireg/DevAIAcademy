@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taller: Construcción</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #fff7ed; } /* Orange tint background */
+        .font-code { font-family: 'Fira Code', monospace; }
+        
+        .checkbox-custom { transition: all 0.2s ease; }
+        .checkbox-custom:checked { background-color: #ea580c; border-color: #ea580c; transform: scale(1.1); }
+        
+        #progress-fill { transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+
+        /* Estilo Terminal Simulada */
+        .terminal-window {
+            background-color: #1e293b;
+            border-radius: 0.5rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            border: 1px solid #334155;
+        }
+        .terminal-header {
+            background-color: #0f172a;
+            padding: 0.5rem 1rem;
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+        .dot { width: 0.75rem; height: 0.75rem; rounded: full; border-radius: 50%; }
+        .terminal-body {
+            padding: 1rem;
+            color: #10b981;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            min-height: 200px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .cursor {
+            display: inline-block;
+            width: 8px;
+            height: 15px;
+            background-color: #10b981;
+            animation: blink 1s infinite;
+        }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+        .input-box {
+            width: 100%;
+            border: 1px solid #fed7aa;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            font-size: 0.9rem;
+            background-color: white;
+            transition: all 0.2s;
+        }
+        .input-box:focus { outline: none; border-color: #f97316; box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1); }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <div class="min-h-screen flex flex-col">
+        <!-- Header -->
+        <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+            <div class="max-w-4xl mx-auto p-4">
+                <div class="flex items-center justify-between mb-2">
+                    <h1 class="text-lg font-bold flex items-center gap-2 text-slate-800">
+                        <span class="bg-orange-100 text-orange-700 p-1 rounded"><i data-lucide="hammer" class="w-5 h-5"></i></span>
+                        Ensamblador de Código
+                    </h1>
+                    <a href="modulo4.html" class="text-sm text-slate-500 hover:text-orange-600 font-medium">Volver a la Lección</a>
+                </div>
+                <!-- Barra de Progreso -->
+                <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                    <div id="progress-fill" class="bg-orange-600 h-full w-0 rounded-full"></div>
+                </div>
+                <div class="text-right mt-1">
+                    <span id="progress-text" class="text-xs font-bold text-slate-400">0% Completado</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-grow max-w-4xl mx-auto w-full p-6 space-y-12">
+
+            <!-- Actividad 1: Recopilación -->
+            <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+                <h3 class="font-bold text-slate-800 mb-4 flex items-center gap-2">
+                    <span class="bg-orange-100 text-orange-700 text-xs px-2 py-0.5 rounded-full">Paso 1</span>
+                    Recopilar Piezas
+                </h3>
+                <p class="text-sm text-slate-600 mb-6">Trae aquí lo que definiste en los módulos anteriores.</p>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-2">Requisitos (Módulo 2)</label>
+                        <textarea id="req-input" rows="4" class="input-box" placeholder="Ej: Login de usuarios, lista de tareas, botón flotante de agregar..."></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-2">Diseño Visual (Módulo 3)</label>
+                        <textarea id="design-input" rows="4" class="input-box" placeholder="Ej: Estilo moderno, colores azules, Navbar superior, Hero section..."></textarea>
+                    </div>
+                </div>
+                
+                <div class="mt-4 flex items-center gap-2">
+                    <input type="checkbox" id="check-recap" class="checkbox-custom w-5 h-5 rounded border-slate-300 text-orange-600 focus:ring-orange-500 cursor-pointer task-checkbox">
+                    <span class="text-sm text-slate-700">Tengo mis piezas listas.</span>
+                </div>
+            </section>
+
+            <!-- Actividad 2: Generador del Mega-Prompt -->
+            <section class="bg-white rounded-xl shadow-lg border border-orange-100 overflow-hidden ring-1 ring-orange-50">
+                <div class="bg-gradient-to-r from-orange-600 to-red-500 p-5 text-white">
+                    <h3 class="font-bold flex items-center gap-2 text-lg">
+                        <i data-lucide="zap" class="w-5 h-5"></i>
+                        Generador de Prompt Maestro
+                    </h3>
+                    <p class="text-orange-100 text-xs mt-1">Fusiona todo en una orden perfecta para la IA.</p>
+                </div>
+                
+                <div class="p-6">
+                    <button onclick="generateMasterPrompt()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-lg transition shadow-md flex justify-center items-center gap-2 mb-6">
+                        <i data-lucide="merge" class="w-4 h-4"></i> Fusionar y Generar
+                    </button>
+
+                    <div id="prompt-result" class="hidden animate-fade-in">
+                        <label class="block text-xs font-bold text-slate-400 uppercase mb-2">Tu Prompt Maestro (Cópialo):</label>
+                        <div class="bg-slate-50 border-2 border-slate-200 p-4 rounded-lg relative group">
+                            <p id="final-master-prompt" class="text-slate-800 font-mono text-xs md:text-sm leading-relaxed whitespace-pre-wrap"></p>
+                            <button onclick="copyMasterPrompt()" class="absolute top-2 right-2 bg-white text-slate-500 hover:text-orange-600 border border-slate-200 px-2 py-1 rounded text-xs shadow-sm transition flex items-center gap-1">
+                                <i data-lucide="copy" class="w-3 h-3"></i> Copiar
+                            </button>
+                        </div>
+                        <div class="mt-4 flex items-center gap-2">
+                            <input type="checkbox" id="check-prompt" class="checkbox-custom w-5 h-5 rounded border-slate-300 text-orange-600 focus:ring-orange-500 cursor-pointer task-checkbox">
+                            <span class="text-sm text-slate-700">Prompt generado y copiado.</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Actividad 3: Simulador de Construcción -->
+            <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 opacity-50 pointer-events-none transition-all duration-500" id="step-3">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="font-bold text-slate-800 flex items-center gap-2">
+                        <span class="bg-orange-100 text-orange-700 text-xs px-2 py-0.5 rounded-full">Paso 3</span>
+                        Simulación de Resultado
+                    </h3>
+                    <i data-lucide="lock" class="w-4 h-4 text-slate-400" id="lock-icon"></i>
+                </div>
+                
+                <p class="text-sm text-slate-600 mb-4">
+                    Pega tu prompt abajo y presiona "Construir" para ver cómo la IA generaría tu código en tiempo real.
+                </p>
+                
+                <div class="flex gap-2 mb-4">
+                    <input type="text" id="sim-input" class="flex-1 input-box" placeholder="Pega tu Prompt Maestro aquí...">
+                    <button onclick="simulateBuild()" class="bg-green-600 hover:bg-green-500 text-white px-6 py-2 rounded-lg font-bold shadow-sm transition">
+                        Construir
+                    </button>
+                </div>
+
+                <!-- Terminal -->
+                <div class="terminal-window hidden" id="terminal">
+                    <div class="terminal-header">
+                        <div class="dot bg-red-500"></div>
+                        <div class="dot bg-yellow-500"></div>
+                        <div class="dot bg-green-500"></div>
+                        <span class="text-slate-400 text-xs ml-2">gemini-build-v1.0</span>
+                    </div>
+                    <div class="terminal-body" id="terminal-content">
+                        <span class="cursor"></span>
+                    </div>
+                </div>
+                
+                <!-- Resultado Final Simulado -->
+                <div id="final-success" class="hidden mt-6 text-center bg-green-50 border border-green-200 p-6 rounded-xl animate-pop-in">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <i data-lucide="check-circle" class="w-8 h-8 text-green-600"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-green-800">¡Código Generado!</h4>
+                    <p class="text-green-700 text-sm mb-4">Tu aplicación ha sido construida exitosamente.</p>
+                    <button class="text-slate-500 text-xs underline hover:text-green-700" onclick="alert('En el mundo real, ahora copiarías el código HTML y lo guardarías en tu PC.')">¿Qué hago ahora?</button>
+                    
+                    <div class="mt-4 flex justify-center items-center gap-2">
+                        <input type="checkbox" id="check-sim" class="checkbox-custom w-5 h-5 rounded border-slate-300 text-green-600 focus:ring-green-500 cursor-pointer task-checkbox">
+                        <span class="text-sm text-slate-700 font-bold">Misión Cumplida.</span>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        lucide.createIcons();
+        
+        // Elementos DOM
+        const progressFill = document.getElementById('progress-fill');
+        const progressText = document.getElementById('progress-text');
+        const step3 = document.getElementById('step-3');
+        const lockIcon = document.getElementById('lock-icon');
+
+        // Estado
+        const checkboxes = document.querySelectorAll('.task-checkbox');
+        checkboxes.forEach(box => box.addEventListener('change', updateProgress));
+
+        // --- Lógica Paso 2 (Generar Prompt) ---
+        function generateMasterPrompt() {
+            const reqs = document.getElementById('req-input').value || "[Lista de Requisitos]";
+            const design = document.getElementById('design-input').value || "[Estilo y Diseño]";
+
+            const masterPrompt = `Actúa como un Experto Desarrollador Web Frontend.
+
+CONTEXTO:
+Estoy construyendo un prototipo funcional para una web. No tengo conocimientos profundos de código, así que necesito que el resultado sea simple y autocontenido.
+
+REQUISITOS FUNCIONALES:
+${reqs}
+
+DISEÑO VISUAL Y ESTRUCTURA:
+${design}
+
+ENTREGABLE (Instrucciones Técnicas):
+1. Genera un ÚNICO archivo HTML (index.html).
+2. Incluye todo el CSS necesario dentro de la etiqueta <style> en el <head>.
+3. Usa Tailwind CSS a través de CDN (<script src="https://cdn.tailwindcss.com"><\/script>) para el estilizado rápido.
+4. Incluye todo el JavaScript necesario dentro de la etiqueta <script> al final del <body>.
+5. El código debe ser limpio, comentado y totalmente funcional al abrirlo en un navegador.`;
+
+            document.getElementById('final-master-prompt').innerText = masterPrompt;
+            document.getElementById('prompt-result').classList.remove('hidden');
+            document.getElementById('check-prompt').checked = true;
+            updateProgress();
+        }
+
+        function copyMasterPrompt() {
+            const text = document.getElementById('final-master-prompt').innerText;
+            navigator.clipboard.writeText(text).then(() => alert("Prompt Maestro copiado"));
+        }
+
+        // --- Lógica Paso 3 (Simulación) ---
+        function simulateBuild() {
+            const input = document.getElementById('sim-input').value;
+            if(!input) { alert("Pega el prompt primero."); return; }
+
+            const term = document.getElementById('terminal');
+            const content = document.getElementById('terminal-content');
+            term.classList.remove('hidden');
+            content.innerHTML = '<span class="text-slate-400">> Iniciando conexión con Gemini AI...</span><br>';
+
+            const lines = [
+                "> Analizando requisitos...",
+                "> Detectando estructura HTML5...",
+                "> Importando Tailwind CSS CDN...",
+                "> Generando estructura <head>...",
+                "> Construyendo componentes visuales...",
+                "> Agregando lógica JavaScript...",
+                "> Optimizando código...",
+                "> Finalizando ensamblaje...",
+                "> ESTADO: ÉXITO (200 OK)"
+            ];
+
+            let i = 0;
+            const interval = setInterval(() => {
+                if (i < lines.length) {
+                    content.innerHTML += `<div>${lines[i]}</div>`;
+                    content.scrollTop = content.scrollHeight; // Auto scroll
+                    i++;
+                } else {
+                    clearInterval(interval);
+                    document.getElementById('final-success').classList.remove('hidden');
+                    document.getElementById('check-sim').checked = true;
+                    updateProgress();
+                    celebrate();
+                }
+            }, 600); // Velocidad de simulación
+        }
+
+        // --- Progreso Global ---
+        function updateProgress() {
+            let completed = 0;
+            const total = 3;
+
+            if (document.getElementById('check-recap').checked) completed++;
+            if (document.getElementById('check-prompt').checked) completed++;
+            if (document.getElementById('check-sim').checked) completed++;
+
+            const percent = Math.round((completed / total) * 100);
+            progressFill.style.width = `${percent}%`;
+            progressText.innerText = `${percent}% Completado`;
+
+            // Desbloquear paso 3
+            if(document.getElementById('check-prompt').checked) {
+                step3.classList.remove('opacity-50', 'pointer-events-none');
+                lockIcon.style.display = 'none';
+            }
+        }
+
+        function celebrate() {
+            confetti({
+                particleCount: 200,
+                spread: 100,
+                origin: { y: 0.6 },
+                colors: ['#ea580c', '#f97316', '#fbbf24']
+            });
+        }
+    </script>
+</body>
+</html>

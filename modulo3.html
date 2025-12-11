@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 3: Diseño y Arquitectura</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .text-gradient {
+            background: linear-gradient(to right, #db2777, #9333ea); /* Pink to Purple */
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .blob {
+            position: absolute;
+            filter: blur(40px);
+            z-index: -1;
+            opacity: 0.4;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- Navegación -->
+    <nav class="bg-white/90 backdrop-blur border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 text-slate-600 hover:text-pink-600 transition">
+                <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                <span class="font-medium hidden sm:inline">Volver al Inicio</span>
+            </a>
+            <div class="flex items-center gap-3">
+                <span class="text-sm font-bold text-slate-500 uppercase tracking-wider">Fase 3</span>
+                <span class="text-sm font-bold text-pink-600 bg-pink-50 px-3 py-1 rounded-full border border-pink-100">Diseño Visual</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenido Principal -->
+    <main class="max-w-5xl mx-auto px-4 py-12 relative overflow-hidden">
+        
+        <!-- Decoración de fondo -->
+        <div class="blob bg-pink-300 w-96 h-96 rounded-full top-0 -left-20 mix-blend-multiply"></div>
+        <div class="blob bg-purple-300 w-96 h-96 rounded-full bottom-0 -right-20 mix-blend-multiply"></div>
+
+        <!-- Encabezado -->
+        <header class="text-center mb-16">
+            <h1 class="text-4xl md:text-6xl font-extrabold text-slate-900 mb-6 leading-tight">
+                Imaginando <br><span class="text-gradient">la Experiencia</span>
+            </h1>
+            <p class="text-xl text-slate-600 max-w-2xl mx-auto">
+                No necesitas ser Da Vinci para diseñar software. Aprende a describir la estructura (Wireframe) y el estilo (Look & Feel) para que la IA pinte por ti.
+            </p>
+        </header>
+
+        <!-- SECCIÓN: LA ANALOGÍA DEL BOCETO -->
+        <section class="bg-white rounded-3xl shadow-xl border border-pink-100 overflow-hidden mb-24 relative group">
+            <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-pink-500 to-purple-500"></div>
+            
+            <div class="grid md:grid-cols-2">
+                <!-- Lado Visual -->
+                <div class="bg-slate-100 relative h-80 md:h-auto overflow-hidden">
+                    <img src="images/mod3_wireframe.png" 
+                         onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'w-full h-full bg-pink-50 flex flex-col items-center justify-center text-pink-400 p-8 text-center\'><i data-lucide=\'pen-tool\' class=\'w-16 h-16 mb-4 opacity-50\'></i><p>Imagen: mod3_wireframe.png</p></div>';"
+                         class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
+                         alt="Wireframe Sketch">
+                </div>
+
+                <!-- Lado Explicativo -->
+                <div class="p-8 md:p-12 flex flex-col justify-center">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="bg-pink-100 p-3 rounded-2xl">
+                            <i data-lucide="layout-template" class="w-8 h-8 text-pink-600"></i>
+                        </div>
+                        <h2 class="text-2xl md:text-3xl font-bold text-slate-900">El Esqueleto Invisible</h2>
+                    </div>
+                    
+                    <p class="text-slate-600 text-lg mb-6 leading-relaxed">
+                        Antes de decidir los colores de las cortinas, necesitas saber dónde están las ventanas. En software, a esto le llamamos <strong>Wireframe</strong> o Estructura.
+                    </p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex gap-4 items-start">
+                            <div class="bg-slate-200 p-1 rounded mt-1"><i data-lucide="x" class="w-4 h-4 text-slate-500"></i></div>
+                            <div>
+                                <strong class="text-slate-800">Mal diseño:</strong>
+                                <p class="text-sm text-slate-500">"Pon botones por ahí".</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 items-start">
+                            <div class="bg-green-200 p-1 rounded mt-1"><i data-lucide="check" class="w-4 h-4 text-green-600"></i></div>
+                            <div>
+                                <strong class="text-slate-800">Buen diseño:</strong>
+                                <p class="text-sm text-slate-500">"Arriba una Barra de Navegación, luego una sección Hero con título grande, y abajo 3 tarjetas de servicios."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conceptos Clave -->
+        <div class="text-center mb-16">
+            <span class="bg-purple-50 text-purple-600 px-4 py-1 rounded-full text-sm font-bold uppercase tracking-widest border border-purple-100">Herramientas Visuales</span>
+            <h2 class="text-3xl font-bold text-slate-900 mt-4">¿Cómo hablar de Diseño con la IA?</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8 mb-16">
+            
+            <!-- TARJETA 1: Estilo Visual (Adjetivos) -->
+            <article class="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm hover:shadow-lg transition duration-300">
+                <div class="w-14 h-14 bg-pink-100 rounded-xl flex items-center justify-center text-pink-600 mb-6">
+                    <i data-lucide="palette" class="w-8 h-8"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-slate-900 mb-3">1. El "Vibe" (Estilo)</h3>
+                <p class="text-slate-600 mb-4">
+                    No necesitas saber códigos de color hexadecimales (`#FF5733`). Usa <strong>adjetivos semánticos</strong>. La IA entiende emociones y estilos artísticos.
+                </p>
+                <div class="bg-slate-50 rounded-lg p-4 text-sm space-y-2 font-mono">
+                    <p class="text-slate-500"><span class="text-pink-600 font-bold">"Minimalista"</span> = Mucho espacio blanco, letras finas.</p>
+                    <p class="text-slate-500"><span class="text-purple-600 font-bold">"Brutalista"</span> = Bordes negros gruesos, colores neón, sombras duras.</p>
+                    <p class="text-slate-500"><span class="text-blue-600 font-bold">"Corporativo"</span> = Azul oscuro, gris, fuentes serias.</p>
+                </div>
+            </article>
+
+            <!-- TARJETA 2: Componentes (Legos) -->
+            <article class="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm hover:shadow-lg transition duration-300">
+                <div class="w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center text-purple-600 mb-6">
+                    <i data-lucide="blocks" class="w-8 h-8"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-slate-900 mb-3">2. Componentes (Legos)</h3>
+                <p class="text-slate-600 mb-4">
+                    Las páginas web están hechas de piezas estándar. Aprende sus nombres para pedirlas específicamente.
+                </p>
+                <div class="bg-purple-50 rounded-lg p-4 text-sm text-purple-800 font-medium mb-4">
+                    <i data-lucide="info" class="inline w-4 h-4 mr-1"></i>
+                    Consejo: Cuanto más específico seas con los nombres, mejor será el resultado de la IA.
+                </div>
+                <a href="#diccionario" class="text-purple-600 font-bold hover:underline flex items-center">
+                    Ver Diccionario Completo abajo <i data-lucide="arrow-down" class="w-4 h-4 ml-1"></i>
+                </a>
+            </article>
+
+        </div>
+
+        <!-- NUEVA SECCIÓN: Diccionario Visual -->
+        <section id="diccionario" class="mb-24 scroll-mt-24">
+            <h3 class="text-2xl font-bold text-slate-900 mb-8 text-center flex items-center justify-center gap-2">
+                <i data-lucide="book-open" class="text-purple-500"></i>
+                Diccionario Visual de Componentes
+            </h3>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Componente 1 -->
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm hover:border-purple-300 transition group">
+                    <div class="h-24 bg-slate-100 rounded-lg mb-3 flex flex-col justify-between p-2 overflow-hidden border border-slate-200">
+                        <div class="w-full h-3 bg-purple-400 rounded-full opacity-20"></div>
+                        <div class="w-full h-3 bg-slate-300 rounded-full opacity-20"></div>
+                    </div>
+                    <h4 class="font-bold text-slate-800 flex items-center gap-2">
+                        <i data-lucide="panel-top" class="w-4 h-4 text-purple-500"></i> Navbar
+                    </h4>
+                    <p class="text-xs text-slate-500 mt-1">La barra superior con el logo y el menú de navegación.</p>
+                </div>
+
+                <!-- Componente 2 -->
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm hover:border-purple-300 transition group">
+                    <div class="h-24 bg-slate-100 rounded-lg mb-3 flex items-center justify-center border border-slate-200">
+                        <div class="text-center">
+                            <div class="w-16 h-2 bg-slate-400 rounded mx-auto mb-1"></div>
+                            <div class="w-10 h-2 bg-purple-500 rounded mx-auto"></div>
+                        </div>
+                    </div>
+                    <h4 class="font-bold text-slate-800 flex items-center gap-2">
+                        <i data-lucide="monitor" class="w-4 h-4 text-purple-500"></i> Hero
+                    </h4>
+                    <p class="text-xs text-slate-500 mt-1">La sección principal de bienvenida con un título grande e impactante.</p>
+                </div>
+
+                <!-- Componente 3 -->
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm hover:border-purple-300 transition group">
+                    <div class="h-24 bg-slate-100 rounded-lg mb-3 p-2 flex gap-1 border border-slate-200">
+                        <div class="w-1/3 bg-white rounded shadow-sm"></div>
+                        <div class="w-1/3 bg-white rounded shadow-sm"></div>
+                        <div class="w-1/3 bg-white rounded shadow-sm"></div>
+                    </div>
+                    <h4 class="font-bold text-slate-800 flex items-center gap-2">
+                        <i data-lucide="layout-grid" class="w-4 h-4 text-purple-500"></i> Cards / Grid
+                    </h4>
+                    <p class="text-xs text-slate-500 mt-1">Tarjetas de información organizadas en rejilla (productos, servicios).</p>
+                </div>
+
+                <!-- Componente 4 -->
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm hover:border-purple-300 transition group">
+                    <div class="h-24 bg-slate-100 rounded-lg mb-3 flex flex-col justify-end p-2 border border-slate-200">
+                        <div class="w-full h-4 bg-slate-800 rounded opacity-80"></div>
+                    </div>
+                    <h4 class="font-bold text-slate-800 flex items-center gap-2">
+                        <i data-lucide="panel-bottom" class="w-4 h-4 text-purple-500"></i> Footer
+                    </h4>
+                    <p class="text-xs text-slate-500 mt-1">El pie de página con enlaces legales, copyright y redes sociales.</p>
+                </div>
+
+                <!-- Componente 5 -->
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm hover:border-purple-300 transition group">
+                    <div class="h-24 bg-slate-100 rounded-lg mb-3 flex items-center justify-center border border-slate-200">
+                        <div class="bg-white p-2 rounded shadow-lg border border-slate-200">
+                            <div class="w-12 h-2 bg-slate-300 rounded mb-1"></div>
+                            <div class="w-8 h-2 bg-purple-500 rounded"></div>
+                        </div>
+                    </div>
+                    <h4 class="font-bold text-slate-800 flex items-center gap-2">
+                        <i data-lucide="app-window" class="w-4 h-4 text-purple-500"></i> Modal
+                    </h4>
+                    <p class="text-xs text-slate-500 mt-1">Ventana emergente que se superpone al contenido (alertas, logins).</p>
+                </div>
+
+                <!-- Componente 6 -->
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm hover:border-purple-300 transition group">
+                    <div class="h-24 bg-slate-100 rounded-lg mb-3 flex gap-0 border border-slate-200">
+                        <div class="w-1/4 bg-slate-200 h-full border-r border-slate-300"></div>
+                        <div class="w-3/4 h-full"></div>
+                    </div>
+                    <h4 class="font-bold text-slate-800 flex items-center gap-2">
+                        <i data-lucide="sidebar" class="w-4 h-4 text-purple-500"></i> Sidebar
+                    </h4>
+                    <p class="text-xs text-slate-500 mt-1">Barra lateral para navegación o filtros, común en paneles de control.</p>
+                </div>
+                 <!-- Componente 7 -->
+                 <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm hover:border-purple-300 transition group">
+                    <div class="h-24 bg-slate-100 rounded-lg mb-3 flex flex-col gap-2 p-2 justify-center border border-slate-200">
+                         <div class="w-full h-2 bg-white border border-slate-300 rounded"></div>
+                         <div class="w-2/3 h-2 bg-purple-500 rounded"></div>
+                    </div>
+                    <h4 class="font-bold text-slate-800 flex items-center gap-2">
+                        <i data-lucide="text-cursor-input" class="w-4 h-4 text-purple-500"></i> Form / Input
+                    </h4>
+                    <p class="text-xs text-slate-500 mt-1">Campos de texto, botones y casillas para que el usuario ingrese datos.</p>
+                </div>
+
+                 <!-- Componente 8 -->
+                 <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm hover:border-purple-300 transition group">
+                    <div class="h-24 bg-slate-100 rounded-lg mb-3 flex items-center justify-center p-2 border border-slate-200 relative overflow-hidden">
+                         <div class="flex gap-2">
+                            <div class="w-8 h-8 rounded-full bg-slate-300"></div>
+                            <div class="w-8 h-8 rounded-full bg-purple-300 transform scale-125"></div>
+                            <div class="w-8 h-8 rounded-full bg-slate-300"></div>
+                         </div>
+                    </div>
+                    <h4 class="font-bold text-slate-800 flex items-center gap-2">
+                        <i data-lucide="gallery-horizontal" class="w-4 h-4 text-purple-500"></i> Carrusel
+                    </h4>
+                    <p class="text-xs text-slate-500 mt-1">Galería deslizante de imágenes o contenido que se mueve lateralmente.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Galería de Ejemplos -->
+        <section class="bg-white rounded-2xl border border-slate-200 overflow-hidden mb-16">
+            <div class="bg-slate-900 p-6 text-white text-center">
+                <h3 class="text-xl font-bold">Ejemplos de Traducción: Español → Prompt de Diseño</h3>
+            </div>
+            <div class="grid md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-200">
+                <!-- Ejemplo 1 -->
+                <div class="p-6 text-center hover:bg-slate-50 transition">
+                    <div class="inline-block p-3 rounded-full bg-blue-100 text-blue-600 mb-3">
+                        <i data-lucide="briefcase" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="font-bold text-slate-800 mb-2">Para Abogados</h4>
+                    <p class="text-xs text-slate-500 italic mb-4">"Quiero que se vea serio"</p>
+                    <div class="text-left bg-white border border-slate-200 p-3 rounded text-xs font-mono text-blue-700">
+                        "Usa una paleta de colores azul marino y dorado, tipografía Serif elegante, y mucho espaciado para transmitir confianza."
+                    </div>
+                </div>
+                <!-- Ejemplo 2 -->
+                <div class="p-6 text-center hover:bg-slate-50 transition">
+                    <div class="inline-block p-3 rounded-full bg-green-100 text-green-600 mb-3">
+                        <i data-lucide="sprout" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="font-bold text-slate-800 mb-2">Para Comida Saludable</h4>
+                    <p class="text-xs text-slate-500 italic mb-4">"Quiero que se vea fresco"</p>
+                    <div class="text-left bg-white border border-slate-200 p-3 rounded text-xs font-mono text-green-700">
+                        "Estilo limpio y orgánico, usa verdes suaves y blanco, bordes redondeados en las fotos y sombras muy suaves."
+                    </div>
+                </div>
+                <!-- Ejemplo 3 -->
+                <div class="p-6 text-center hover:bg-slate-50 transition">
+                    <div class="inline-block p-3 rounded-full bg-orange-100 text-orange-600 mb-3">
+                        <i data-lucide="gamepad-2" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="font-bold text-slate-800 mb-2">Para Tienda Retro</h4>
+                    <p class="text-xs text-slate-500 italic mb-4">"Quiero que se vea ochentero"</p>
+                    <div class="text-left bg-white border border-slate-200 p-3 rounded text-xs font-mono text-orange-700">
+                        "Estilo Retro/Vaporwave, usa colores neón sobre fondo oscuro, fuentes pixeladas y bordes negros gruesos."
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Actividades -->
+        <section class="mt-16 bg-gradient-to-br from-pink-600 to-purple-700 rounded-3xl p-8 md:p-12 text-center text-white relative overflow-hidden">
+            <div class="relative z-10">
+                <h2 class="text-3xl font-bold mb-4">Diseña tu Primer Prototipo</h2>
+                <p class="text-pink-100 mb-8 max-w-lg mx-auto">
+                    Hemos creado un <strong>Constructor de Estilos</strong>. Selecciona el "Vibe" y la Estructura, y generaremos la descripción técnica por ti.
+                </p>
+                <a href="modulo3_actividades.html" class="inline-flex items-center bg-white text-purple-700 hover:bg-pink-50 font-bold py-4 px-8 rounded-full transition shadow-lg hover:scale-105 transform">
+                    <i data-lucide="palette" class="w-5 h-5 mr-2"></i>
+                    Abrir Estudio de Diseño
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-8 text-center text-slate-500 text-sm">
+        DevAI Academy - Módulo 3: Diseño Visual
+    </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
